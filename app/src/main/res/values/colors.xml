@@ -2,4 +2,37 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="purple">#6750A4</color>
+    <color name="purple_text">#5B47A8</color>
+    <color name="ink">#2E2560</color>
+    <color name="lavender">#EDE7F8</color>
+    <color name="lavender_soft">#F1ECFA</color>
+    <color name="lavender_border">#DCD2F2</color>
+    <color name="bg">#FBFAFF</color>
+    <color name="bg_admin">#F6F4FB</color>
+    <color name="border">#ECE6F7</color>
+    <color name="border_input">#E1D9F2</color>
+    <color name="border_chip">#E4DDF3</color>
+    <color name="dash">#A79BC8</color>
+    <color name="muted">#5E5873</color>
+    <color name="body">#4A4560</color>
+    <color name="hint">#8A84A0</color>
+    <color name="green_bg">#DFF4E7</color>
+    <color name="green">#1E6B3A</color>
+    <color name="orange_bg">#FFEDDC</color>
+    <color name="orange">#9A3412</color>
+    <color name="red_bg">#FDE4E4</color>
+    <color name="red">#A12424</color>
+    <color name="red_border">#F3C9C9</color>
+    <color name="blue_bg">#E2ECFD</color>
+    <color name="blue">#1D4ED8</color>
+    <color name="teal_bg">#DDF3F0</color>
+    <color name="teal">#0F6B60</color>
+    <color name="slot_closed">#E7E3EE</color>
+    <color name="booked_bg">#FFE1C2</color>
+    <color name="booked_text">#7C2D12</color>
+    <color name="peach">#FFD9C2</color>
+    <color name="peach_text">#8A3B12</color>
+    <color name="header_sub">#DCD2F2</color>
+    <color name="header_label">#CFC4EC</color>
 </resources>

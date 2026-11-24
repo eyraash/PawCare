@@ -11,16 +11,31 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.PawCare">
+
+        <!-- Skrin pertama bila buka app -->
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.auth.LoginActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Bahagian user (nanti member lain sambung) -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" />
+
+        <!-- Bahagian admin -->
+        <activity android:name=".ui.admin.AdminHomeActivity" android:exported="false" />
+        <activity android:name=".ui.admin.AdminBookingsActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.admin.AdminServicesActivity" android:exported="false" />
+        <activity android:name=".ui.admin.AddServiceActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.admin.AdminSlotsActivity" android:exported="false" />
     </application>
 
 </manifest>

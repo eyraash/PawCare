@@ -1,0 +1,142 @@
+package com.example.pawcare.ui.auth
+
+import android.content.Intent
+import android.os.Bundle
+import android.text.InputType
+import android.view.View
+import android.widget.CheckBox
+import android.widget.EditText
+import android.widget.ImageButton
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import com.example.pawcare.MainActivity
+import com.example.pawcare.R
+import com.example.pawcare.data.AppDatabase
+import com.example.pawcare.data.User
+import com.example.pawcare.ui.admin.AdminHomeActivity
+import com.example.pawcare.util.Session
+import com.example.pawcare.util.Sound
+import com.example.pawcare.util.padForSystemBars
+import com.example.pawcare.util.textColor
+import com.example.pawcare.util.tint
+import com.google.android.material.button.MaterialButton
+import kotlinx.coroutines.launch
+
+/** Login untuk Pet Owner dan Admin (pilih guna tab). */
+class LoginActivity : AppCompatActivity() {
+
+    private lateinit var session: Session
+    private var adminMode = false
+    private var showPassword = false
+
+    private lateinit var tabOwner: TextView
+    private lateinit var tabAdmin: TextView
+    private lateinit var etEmail: EditText
+    private lateinit var etPassword: EditText
+    private lateinit var cbRemember: CheckBox
+    private lateinit var btnLogin: MaterialButton
+    private lateinit var rowSignUp: View
+    private lateinit var tvAdminNote: View
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        session = Session(this)
+
+        // Auto-login kalau "Remember me" ditick sebelum ini (SharedPreferences)
+        if (session.isLoggedIn) {
+            goHome(session.role)
+            return
+        }
+
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_login)
+        findViewById<View>(R.id.root).padForSystemBars()
+
+        tabOwner = findViewById(R.id.tabOwner)
+        tabAdmin = findViewById(R.id.tabAdmin)
+        etEmail = findViewById(R.id.etEmail)
+        etPassword = findViewById(R.id.etPassword)
+        cbRemember = findViewById(R.id.cbRemember)
+        btnLogin = findViewById(R.id.btnLogin)
+        rowSignUp = findViewById(R.id.rowSignUp)
+        tvAdminNote = findViewById(R.id.tvAdminNote)
+
+        etEmail.setText(session.lastEmail)
+        cbRemember.isChecked = true
+
+        tabOwner.setOnClickListener { setMode(false) }
+        tabAdmin.setOnClickListener { setMode(true) }
+
+        findViewById<ImageButton>(R.id.btnTogglePassword).setOnClickListener {
+            showPassword = !showPassword
+            val variation = if (showPassword) InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+            else InputType.TYPE_TEXT_VARIATION_PASSWORD
+            etPassword.inputType = InputType.TYPE_CLASS_TEXT or variation
+            etPassword.setSelection(etPassword.text.length)
+        }
+
+        cbRemember.setOnCheckedChangeListener { _, _ -> Sound.tap(this) }
+        btnLogin.setOnClickListener { doLogin() }
+
+        // Skrin Sign Up & Forgot Password dibuat oleh ahli lain
+        findViewById<View>(R.id.tvForgot).setOnClickListener {
+            Toast.makeText(this, "Forgot Password screen – coming soon", Toast.LENGTH_SHORT).show()
+        }
+        findViewById<View>(R.id.tvSignUp).setOnClickListener {
+            Toast.makeText(this, "Sign Up screen – coming soon", Toast.LENGTH_SHORT).show()
+        }
+
+        setMode(false, playSound = false)
+    }
+
+    private fun setMode(admin: Boolean, playSound: Boolean = true) {
+        adminMode = admin
+        if (playSound) Sound.tap(this)
+        tabOwner.tint(if (admin) R.color.lavender else R.color.white)
+        tabAdmin.tint(if (admin) R.color.white else R.color.lavender)
+        tabOwner.textColor(if (admin) R.color.muted else R.color.ink)
+        tabAdmin.textColor(if (admin) R.color.ink else R.color.muted)
+        btnLogin.text = getString(if (admin) R.string.login_as_admin else R.string.login)
+        etEmail.hint = if (admin) "admin@pawcare.com" else "Email Address"
+        rowSignUp.visibility = if (admin) View.GONE else View.VISIBLE
+        tvAdminNote.visibility = if (admin) View.VISIBLE else View.GONE
+    }
+
+    private fun doLogin() {
+        val email = etEmail.text.toString().trim()
+        val password = etPassword.text.toString()
+        if (email.isEmpty() || password.isEmpty()) {
+            showError("Please enter your email and password")
+            return
+        }
+        btnLogin.isEnabled = false
+        lifecycleScope.launch {
+            val user = AppDatabase.get(this@LoginActivity).userDao().login(email, password)
+            btnLogin.isEnabled = true
+            when {
+                user == null -> showError("Wrong email or password")
+                adminMode && user.role != User.ROLE_ADMIN -> showError("This is not an admin account")
+                !adminMode && user.role == User.ROLE_ADMIN -> showError("Choose the Admin tab to log in as admin")
+                else -> {
+                    session.login(user, cbRemember.isChecked)
+                    Sound.success(this@LoginActivity)
+                    goHome(user.role)
+                }
+            }
+        }
+    }
+
+    private fun showError(message: String) {
+        Sound.error(this)
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+    }
+
+    private fun goHome(role: String?) {
+        val target = if (role == User.ROLE_ADMIN) AdminHomeActivity::class.java else MainActivity::class.java
+        startActivity(Intent(this, target))
+        finish()
+    }
+}

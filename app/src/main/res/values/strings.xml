@@ -1,3 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">PawCare</string>
+    <string name="login">Login</string>
+    <string name="login_as_admin">Login as Admin</string>
+    <string name="approve">Approve</string>
+    <string name="reject">Reject</string>
+    <string name="reschedule">Reschedule</string>
+    <string name="mark_done">Mark done</string>
+    <string name="edit_service">Edit Service</string>
 </resources>
