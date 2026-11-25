@@ -35,9 +35,9 @@ class MyBookingsActivity : AppCompatActivity() {
         llList = findViewById(R.id.llList)
         tvEmpty = findViewById(R.id.tvEmpty)
         tabViews = listOf(
-            findViewById(R.id.tabUpcoming),
-            findViewById(R.id.tabCompleted),
-            findViewById(R.id.tabCancelled)
+            findViewById<TextView>(R.id.tabUpcoming),
+            findViewById<TextView>(R.id.tabCompleted),
+            findViewById<TextView>(R.id.tabCancelled)
         )
 
         val btnBack = findViewById<TextView>(R.id.btnBack)
@@ -163,6 +163,12 @@ class MyBookingsActivity : AppCompatActivity() {
                 lifecycleScope.launch {
                     AppDatabase.get(this@MyBookingsActivity)
                         .bookingDao().updateStatus(b.bookingId, Booking.CANCELLED)
+
+                    NotifyHelper.show(
+                        this@MyBookingsActivity,
+                        "Booking cancelled",
+                        "${b.petName}'s ${b.serviceName} on ${prettyDate(b.date)} was cancelled."
+                    )
                 }
             }
             .setNegativeButton("Keep it", null)

@@ -90,6 +90,12 @@ class ReviewActivity : AppCompatActivity() {
                             note = etNote.text.toString().trim()
                         )
                     )
+
+                    NotifyHelper.show(
+                        this@ReviewActivity,
+                        "Booking received",
+                        "$petName's $serviceName on $dateText, $timeText is waiting for approval."
+                    )
                     showConfirmed(petName, serviceName, price, dateText, timeText)
                 } catch (e: Exception) {
                     btnConfirm.isEnabled = true
