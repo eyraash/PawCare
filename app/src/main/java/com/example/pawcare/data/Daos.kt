@@ -10,6 +10,12 @@ import androidx.room.Update
 
 @Dao
 interface UserDao {
+    @Query("""
+        UPDATE User SET name = :name, email = :email, phone = :phone, address = :address,
+            photoUri = :photoUri WHERE userId = :id AND role = 'user'
+    """)
+    suspend fun updateProfile(id: Int, name: String, email: String, phone: String, address: String, photoUri: String?): Int
+
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insert(user: User): Long
 
@@ -22,6 +28,9 @@ interface UserDao {
 
 @Dao
 interface PetDao {
+    @Query("SELECT * FROM Pet WHERE petId = :petId AND ownerId = :ownerId")
+    suspend fun getOwnedPet(petId: Int, ownerId: Int): Pet?
+
     @Insert
     suspend fun insert(pet: Pet): Long
 

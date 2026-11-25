@@ -4,11 +4,12 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
     entities = [User::class, Pet::class, Service::class, Staff::class, Booking::class, ClosedSlot::class],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -21,6 +22,14 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun slotDao(): SlotDao
 
     companion object {
+        private val ownerProfileMigration = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE User ADD COLUMN address TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE User ADD COLUMN photoUri TEXT")
+                db.execSQL("ALTER TABLE Pet ADD COLUMN photoUri TEXT")
+            }
+        }
+
         @Volatile
         private var INSTANCE: AppDatabase? = null
 
@@ -32,6 +41,7 @@ abstract class AppDatabase : RoomDatabase() {
                     "pawcare.db"
                 )
                     .addCallback(SeedCallback)
+                    .addMigrations(ownerProfileMigration)
                     // Kalau ubah Entity: naikkan "version" di atas. Data lama dipadam & contoh dimasukkan semula.
                     .fallbackToDestructiveMigration(true)
                     .build()

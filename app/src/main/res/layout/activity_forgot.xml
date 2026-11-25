@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@drawable/pc_auth_forgot">
+    <LinearLayout android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnBack"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_marginTop="0dp"
+            android:paddingHorizontal="14dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:background="@drawable/pc_input"
+            android:backgroundTint="@null"
+            android:text="‹"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            android:textColor="#292051"
+            android:textSize="24sp"
+            android:contentDescription="Back to login"
+            android:layout_marginEnd="12dp" />
+
+        <Space android:layout_width="match_parent"
+            android:layout_height="20dp" />
+
+        <LinearLayout android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center">
+            <TextView android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:text="✉"
+                android:textSize="36sp"
+                android:textColor="#644DA1"
+                android:gravity="center"
+                android:background="@drawable/pc_soft" />
+        </LinearLayout>
+
+        <Space android:layout_width="match_parent"
+            android:layout_height="16dp" />
+
+        <LinearLayout android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <View android:id="@+id/recoveryStep1" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="4dp" android:layout_marginEnd="5dp" android:background="@drawable/pc_primary" />
+
+            <View android:id="@+id/recoveryStep2"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="4dp"
+                android:layout_marginEnd="5dp"
+                android:background="@drawable/pc_soft" />
+
+            <View android:id="@+id/recoveryStep3"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="4dp"
+                android:layout_marginEnd="5dp"
+                android:background="@drawable/pc_soft" />
+        </LinearLayout>
+
+        <Space android:layout_width="match_parent"
+            android:layout_height="14dp" />
+
+        <TextView android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Forgot password?"
+            android:textSize="25sp"
+            android:textColor="#292051"
+            android:gravity="center"
+            android:textStyle="bold" />
+
+        <TextView android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Enter the email address associated with your account."
+            android:textSize="13sp"
+            android:textColor="#695E83"
+            android:gravity="center" />
+
+        <Space android:layout_width="match_parent"
+            android:layout_height="14dp" />
+
+        <EditText android:id="@+id/etRecoveryEmail"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/pc_input"
+            android:paddingHorizontal="14dp"
+            android:hint="you@email.com"
+            android:textColor="#292051"
+            android:textColorHint="#776C90"
+            android:textSize="14sp"
+            android:inputType="textEmailAddress"
+            android:maxLines="1" />
+
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnSendCode"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="14dp"
+            android:paddingHorizontal="14dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:background="@drawable/pc_primary"
+            android:backgroundTint="@null"
+            android:text="Send Code"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp" />
+
+        <TextView android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Password reset is unavailable in this version."
+            android:textSize="13sp"
+            android:textColor="#695E83"
+            android:gravity="center"
+            android:id="@+id/tvRecoveryInfo"
+            android:layout_marginTop="10dp" />
+    </LinearLayout>
+</ScrollView>

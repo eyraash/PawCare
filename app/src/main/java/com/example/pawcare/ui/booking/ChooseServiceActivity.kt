@@ -25,12 +25,14 @@ class ChooseServiceActivity : AppCompatActivity() {
 
     private var pets: List<Pet> = emptyList()
     private var allServices: List<Service> = emptyList()
+    private var requestedServiceId = -1
     private var selectedPet: Pet? = null
     private var selectedService: Service? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_choose_service)
+        requestedServiceId = intent.getIntExtra(EXTRA_SERVICE_ID, -1)
         if (android.os.Build.VERSION.SDK_INT >= 33) {
             requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 1)
         }
@@ -123,6 +125,10 @@ class ChooseServiceActivity : AppCompatActivity() {
             else -> allServices.filter { it.forDogs }
         }
         if (filtered.none { it.serviceId == selectedService?.serviceId }) selectedService = null
+        if (requestedServiceId != -1) {
+            selectedService = filtered.firstOrNull { it.serviceId == requestedServiceId }
+            if (filtered.isNotEmpty()) requestedServiceId = -1
+        }
 
         llServices.removeAllViews()
         filtered.forEach { s ->

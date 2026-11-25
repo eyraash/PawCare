@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:id="@+id/root"
+    android:background="#F8F7FC">
+    <ScrollView android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:background="#F8F7FC">
+        <LinearLayout android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+            <LinearLayout android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <TextView android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="My Pets"
+                    android:textSize="27sp"
+                    android:textColor="#292051"
+                    android:layout_weight="1"
+                    android:textStyle="bold" />
+
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnAddPet"
+                    android:layout_width="wrap_content"
+                    android:layout_height="42dp"
+                    android:layout_marginTop="0dp"
+                    android:paddingHorizontal="14dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:background="@drawable/pc_primary"
+                    android:backgroundTint="@null"
+                    android:text="+ Add pet"
+                    android:textAllCaps="false"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <Space android:layout_width="match_parent"
+                android:layout_height="12dp" />
+
+            <LinearLayout android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/filterAll"
+                    android:layout_width="wrap_content"
+                    android:layout_height="42dp"
+                    android:layout_marginTop="0dp"
+                    android:paddingHorizontal="14dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:background="@drawable/pc_primary"
+                    android:backgroundTint="@null"
+                    android:text="All"
+                    android:textAllCaps="false"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:layout_marginEnd="6dp" />
+
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/filterCats"
+                    android:layout_width="wrap_content"
+                    android:layout_height="42dp"
+                    android:layout_marginTop="0dp"
+                    android:paddingHorizontal="14dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:background="@drawable/pc_input"
+                    android:backgroundTint="@null"
+                    android:text="Cats"
+                    android:textAllCaps="false"
+                    android:textStyle="bold"
+                    android:textColor="#292051"
+                    android:textSize="14sp"
+                    android:layout_marginEnd="6dp" />
+
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/filterDogs"
+                    android:layout_width="wrap_content"
+                    android:layout_height="42dp"
+                    android:layout_marginTop="0dp"
+                    android:paddingHorizontal="14dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:background="@drawable/pc_input"
+                    android:backgroundTint="@null"
+                    android:text="Dogs"
+                    android:textAllCaps="false"
+                    android:textStyle="bold"
+                    android:textColor="#292051"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <Space android:layout_width="match_parent"
+                android:layout_height="10dp" />
+
+            <TextView android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="You haven’t added any pets yet."
+                android:textSize="13sp"
+                android:textColor="#695E83"
+                android:gravity="center"
+                android:id="@+id/tvEmpty" />
+
+            <LinearLayout android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:id="@+id/petList" />
+
+
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/pc_card"
+        android:padding="6dp">
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/navHome"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="0dp"
+            android:paddingHorizontal="0dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:background="@drawable/pc_card"
+            android:backgroundTint="@null"
+            android:text="⌂\nHome"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            android:textColor="#292051"
+            android:textSize="11sp"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="2dp" />
+
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/navPets"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="0dp"
+            android:paddingHorizontal="0dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:background="@drawable/pc_card"
+            android:backgroundTint="@null"
+            android:text="🐾\nPets"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            android:textColor="#644DA1"
+            android:textSize="11sp"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="2dp" />
+
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/navAdd"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="0dp"
+            android:paddingHorizontal="0dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:background="@drawable/pc_primary"
+            android:backgroundTint="@null"
+            android:text="+"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:textSize="25sp"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="2dp" />
+
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/navBookings"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="0dp"
+            android:paddingHorizontal="0dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:background="@drawable/pc_card"
+            android:backgroundTint="@null"
+            android:text="▣\nBookings"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            android:textColor="#292051"
+            android:textSize="11sp"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="2dp" />
+
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/navProfile"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="0dp"
+            android:paddingHorizontal="0dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:background="@drawable/pc_card"
+            android:backgroundTint="@null"
+            android:text="♙\nProfile"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            android:textColor="#292051"
+            android:textSize="11sp"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="2dp" />
+    </LinearLayout>
+</LinearLayout>

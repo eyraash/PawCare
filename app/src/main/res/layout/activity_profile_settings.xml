@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="#F8F7FC">
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+            <TextView  android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Profile &amp; Settings" android:textSize="26sp" android:textColor="#292051" android:textStyle="bold" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal"
+                android:background="@drawable/pc_card" android:layout_marginTop="16dp" android:padding="16dp">
+                <FrameLayout android:layout_width="74dp" android:layout_height="74dp"><TextView android:id="@+id/tvSettingsInitial" android:layout_width="match_parent" android:layout_height="match_parent" android:text="" android:textSize="32sp" android:textColor="#292051" android:gravity="center" android:background="@drawable/pc_avatar" android:textStyle="bold" />
+                <ImageView android:id="@+id/settingsPhoto" android:layout_width="74dp" android:layout_height="74dp" android:scaleType="centerCrop"
+                android:background="@drawable/pc_avatar" android:clipToOutline="true" android:visibility="gone"
+                android:importantForAccessibility="no" /></FrameLayout>
+                <TextView android:id="@+id/tvSettingsName" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textSize="21sp" android:textColor="#292051" android:gravity="center" android:layout_marginTop="8dp" android:textStyle="bold" />
+                <TextView android:id="@+id/tvSettingsEmail" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textSize="14sp" android:textColor="#292051" android:gravity="center" />
+                <TextView android:id="@+id/tvPetCount" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textSize="13sp" android:textColor="#292051" android:gravity="center" android:layout_marginTop="4dp" />
+            </LinearLayout>
+            <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnEditProfileScreen" android:layout_width="match_parent" android:layout_height="48dp"
+                 android:background="@drawable/pc_primary" android:backgroundTint="@null" android:text="Edit Profile"
+                 android:textAllCaps="false" android:textColor="#FFFFFF" android:layout_marginTop="10dp" />
+            <TextView  android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Preferences" android:textSize="18sp" android:textColor="#292051" android:layout_marginTop="18dp" android:textStyle="bold" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="8dp"
+                android:background="@drawable/pc_card" android:paddingHorizontal="14dp">
+                <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchSound" android:layout_width="match_parent" android:layout_height="48dp"
+                android:text="Sound effects" android:textColor="#292051" />
+                <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchReminders" android:layout_width="match_parent" android:layout_height="48dp"
+                android:text="Booking reminders" android:textColor="#292051" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Show same-day reminders on Home." android:textColor="#695E83" android:textSize="12sp" />
+                <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchDarkMode" android:layout_width="match_parent" android:layout_height="48dp"
+                android:text="Dark mode" android:textColor="#292051" />
+            </LinearLayout>
+            <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnProfilePets" android:layout_width="match_parent" android:layout_height="48dp"
+                 android:background="@drawable/pc_input" android:backgroundTint="@null" android:text="My Pets"
+                 android:textAllCaps="false" android:textColor="#644DA1" android:layout_marginTop="10dp" />
+            <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnBookingHistory" android:layout_width="match_parent" android:layout_height="48dp"
+                 android:background="@drawable/pc_input" android:backgroundTint="@null" android:text="Booking History"
+                 android:textAllCaps="false" android:textColor="#644DA1" android:layout_marginTop="6dp" />
+            <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnLogout" android:layout_width="match_parent" android:layout_height="48dp"
+                 android:background="@drawable/pc_input" android:backgroundTint="@null" android:text="Log out"
+                 android:textAllCaps="false" android:textColor="#644DA1" android:layout_marginTop="6dp" />
+        </LinearLayout>
+    </ScrollView>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical"
+        android:background="@drawable/pc_card" android:padding="6dp">
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/navHome" android:layout_width="0dp" android:layout_height="48dp"
+                 android:background="@drawable/pc_card" android:backgroundTint="@null" android:text="⌂\nHome"
+                 android:textAllCaps="false" android:textColor="#292051" android:layout_weight="1" android:padding="0dp" android:textSize="11sp"  />
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/navPets" android:layout_width="0dp" android:layout_height="48dp"
+                 android:background="@drawable/pc_card" android:backgroundTint="@null" android:text="🐾\nPets"
+                 android:textAllCaps="false" android:textColor="#292051" android:layout_weight="1" android:padding="0dp" android:textSize="11sp"  />
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/navAdd" android:layout_width="0dp" android:layout_height="48dp"
+                 android:background="@drawable/pc_primary" android:backgroundTint="@null" android:text="+"
+                 android:textAllCaps="false" android:textColor="#FFFFFF" android:layout_weight="1" android:padding="0dp" android:textSize="25sp" android:elevation="5dp" android:contentDescription="Add pet" />
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/navBookings" android:layout_width="0dp" android:layout_height="48dp"
+                 android:background="@drawable/pc_card" android:backgroundTint="@null" android:text="▣\nBookings"
+                 android:textAllCaps="false" android:textColor="#292051" android:layout_weight="1" android:padding="0dp" android:textSize="11sp"  />
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/navProfile" android:layout_width="0dp" android:layout_height="48dp"
+                 android:background="@drawable/pc_card" android:backgroundTint="@null" android:text="♙\nProfile"
+                 android:textAllCaps="false" android:textColor="#644DA1" android:layout_weight="1" android:padding="0dp" android:textSize="11sp"  />
+    </LinearLayout>
+</LinearLayout>

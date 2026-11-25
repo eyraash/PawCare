@@ -10,6 +10,7 @@ import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.pawcare.MainActivity
@@ -24,6 +25,7 @@ import com.example.pawcare.util.textColor
 import com.example.pawcare.util.tint
 import com.google.android.material.button.MaterialButton
 import kotlinx.coroutines.launch
+import java.util.Locale
 
 /** Login untuk Pet Owner dan Admin (pilih guna tab). */
 class LoginActivity : AppCompatActivity() {
@@ -40,6 +42,17 @@ class LoginActivity : AppCompatActivity() {
     private lateinit var btnLogin: MaterialButton
     private lateinit var rowSignUp: View
     private lateinit var tvAdminNote: View
+
+    private val signUpLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == RESULT_OK) {
+            result.data?.getStringExtra("email")?.let { email ->
+                etEmail.setText(email)
+                etPassword.text.clear()
+            }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -81,12 +94,11 @@ class LoginActivity : AppCompatActivity() {
         cbRemember.setOnCheckedChangeListener { _, _ -> Sound.tap(this) }
         btnLogin.setOnClickListener { doLogin() }
 
-        // Skrin Sign Up & Forgot Password dibuat oleh ahli lain
         findViewById<View>(R.id.tvForgot).setOnClickListener {
-            Toast.makeText(this, "Forgot Password screen – coming soon", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, ForgotActivity::class.java))
         }
         findViewById<View>(R.id.tvSignUp).setOnClickListener {
-            Toast.makeText(this, "Sign Up screen – coming soon", Toast.LENGTH_SHORT).show()
+            signUpLauncher.launch(Intent(this, SignUpActivity::class.java))
         }
 
         setMode(false, playSound = false)
@@ -106,7 +118,7 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun doLogin() {
-        val email = etEmail.text.toString().trim()
+        val email = etEmail.text.toString().trim().lowercase(Locale.ROOT)
         val password = etPassword.text.toString()
         if (email.isEmpty() || password.isEmpty()) {
             showError("Please enter your email and password")
