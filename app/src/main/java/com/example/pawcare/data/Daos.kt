@@ -113,6 +113,17 @@ interface BookingDao {
 
     @Query("SELECT time FROM Booking WHERE date = :date AND status IN ('Pending', 'Confirmed', 'Done')")
     fun bookedTimes(date: String): LiveData<List<String>>
+    @Query(
+        "SELECT b.bookingId, b.date, b.time, b.status, b.price, " +
+                "p.name AS petName, u.name AS ownerName, s.name AS serviceName " +
+                "FROM Booking b " +
+                "INNER JOIN Pet p ON p.petId = b.petId " +
+                "INNER JOIN User u ON u.userId = b.userId " +
+                "INNER JOIN Service s ON s.serviceId = b.serviceId " +
+                "WHERE b.userId = :userId " +
+                "ORDER BY b.date DESC, b.time"
+    )
+    fun getByUser(userId: Int): LiveData<List<BookingDetail>>
 }
 
 @Dao
