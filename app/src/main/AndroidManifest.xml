@@ -50,13 +50,16 @@
         <activity
             android:name=".ui.booking.ChooseServiceActivity"
             android:exported="false" />
-        android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ui.booking.ChooseSlotActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ui.booking.ReviewActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.booking.MyBookingsActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
