@@ -6,10 +6,11 @@ import android.graphics.drawable.GradientDrawable
 
 internal val PURPLE = Color.parseColor("#6B4FA0")
 internal val PURPLE_LIGHT = Color.parseColor("#EFE9FB")
-internal val BORDER = Color.parseColor("#E3DCF3")
-internal val TEXT_DARK = Color.parseColor("#1F1B2E")
-internal val TEXT_GREY = Color.parseColor("#8A859B")
-internal val DISABLED_BG = Color.parseColor("#EEEBF5")
+internal val BORDER = Color.parseColor("#DDD5F0")
+internal val TEXT_DARK = Color.parseColor("#2A2158")
+internal val TEXT_GREY = Color.parseColor("#7C7694")
+internal val DISABLED_BG = Color.parseColor("#E9E6F2")
+internal val PAGE_BG = Color.parseColor("#FAF8FF")
 
 internal fun Context.pxOf(dp: Int): Int = (dp * resources.displayMetrics.density).toInt()
 
