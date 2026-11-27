@@ -25,6 +25,21 @@ class Session(context: Context) {
         get() = prefs.getBoolean(KEY_SOUND, true)
         set(value) = prefs.edit().putBoolean(KEY_SOUND, value).apply()
 
+    var bookingReminders: Boolean
+        get() = prefs.getBoolean("booking_reminders_$userId", true)
+        set(value) = prefs.edit().putBoolean("booking_reminders_$userId", value).apply()
+
+    var darkModeRequested: Boolean
+        get() = prefs.getBoolean("dark_mode_$userId", false)
+        set(value) = prefs.edit().putBoolean("dark_mode_$userId", value).apply()
+
+    fun refreshProfile(name: String, email: String) {
+        prefs.edit()
+            .putString(KEY_NAME, name)
+            .putString(KEY_LAST_EMAIL, if (remember) email else "")
+            .apply()
+    }
+
     fun login(user: User, rememberMe: Boolean) {
         prefs.edit()
             .putInt(KEY_USER_ID, user.userId)

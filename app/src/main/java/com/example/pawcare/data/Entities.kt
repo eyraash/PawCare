@@ -13,7 +13,9 @@ data class User(
     val email: String,
     val password: String,
     val phone: String = "",
-    val role: String = ROLE_USER
+    val role: String = ROLE_USER,
+    @androidx.room.ColumnInfo(defaultValue = "''") val address: String = "",
+    val photoUri: String? = null
 ) {
     companion object {
         const val ROLE_USER = "user"
@@ -39,7 +41,8 @@ data class Pet(
     val breed: String,
     val age: Int,
     val weightKg: Double,
-    val gender: String
+    val gender: String,
+    val photoUri: String? = null
 )
 
 /** Jadual Service – servis yang admin tawarkan (grooming, vet, dll). */
