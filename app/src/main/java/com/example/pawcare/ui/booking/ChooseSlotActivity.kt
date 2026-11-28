@@ -4,21 +4,23 @@ import android.content.Intent
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.os.Build
 import android.os.Bundle
-import android.text.SpannableString
-import android.text.Spanned
-import android.text.style.RelativeSizeSpan
-import android.text.style.StyleSpan
 import android.view.Gravity
 import android.view.View
 import android.widget.GridLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.LiveData
+import androidx.lifecycle.lifecycleScope
 import com.example.pawcare.R
 import com.example.pawcare.data.AppDatabase
+import com.example.pawcare.util.Session
+import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -26,11 +28,19 @@ import java.util.Locale
 
 class ChooseSlotActivity : AppCompatActivity() {
 
+    private class DateChip(
+        val box: LinearLayout,
+        val dow: TextView,
+        val num: TextView,
+        val key: String
+    )
+
     private lateinit var llDates: LinearLayout
     private lateinit var glSlots: GridLayout
     private lateinit var tvSlot: TextView
+    private lateinit var tvMonth: TextView
 
-    private val dateChips = mutableListOf<Pair<TextView, String>>()
+    private val dateChips = mutableListOf<DateChip>()
     private val dateObjs = mutableMapOf<String, Date>()
     private var selectedDate: String? = null
     private var selectedTime: String? = null
@@ -47,8 +57,14 @@ class ChooseSlotActivity : AppCompatActivity() {
         llDates = findViewById(R.id.llDates)
         glSlots = findViewById(R.id.glSlots)
         tvSlot = findViewById(R.id.tvSlot)
-        val btnBack = findViewById<TextView>(R.id.btnBack)
+        tvMonth = findViewById(R.id.tvMonth)
+        val btnBack = findViewById<ImageView>(R.id.btnBack)
         val btnNext = findViewById<TextView>(R.id.btnNext)
+        val btnChange = findViewById<TextView>(R.id.btnChange)
+        val tvAvatar = findViewById<TextView>(R.id.tvAvatar)
+        val ivAvatar = findViewById<ImageView>(R.id.ivAvatar)
+        val tvSummaryTitle = findViewById<TextView>(R.id.tvSummaryTitle)
+        val tvSummarySub = findViewById<TextView>(R.id.tvSummarySub)
 
         // Data dari skrin Choose Service
         val petId = intent.getIntExtra(ChooseServiceActivity.EXTRA_PET_ID, -1)
@@ -57,22 +73,72 @@ class ChooseSlotActivity : AppCompatActivity() {
         val serviceName = intent.getStringExtra(ChooseServiceActivity.EXTRA_SERVICE_NAME) ?: ""
         val price = intent.getDoubleExtra(ChooseServiceActivity.EXTRA_PRICE, 0.0)
 
-        findViewById<TextView>(R.id.tvSummaryTitle).text = "$petName · $serviceName"
-        findViewById<TextView>(R.id.tvSummaryPrice).text = "RM${price.toInt()}"
-        findViewById<View>(R.id.cardSummary).background = shape(Color.WHITE, BORDER, 1, 16)
+        // TEMP untuk test: kalau belum login, guna akaun Aina (id 2). Buang bila dah sambung dengan Login.
+        val userId = Session(this).userId.let { if (it == -1) 2 else it }
+        val db = AppDatabase.get(this)
 
-        btnBack.background = shape(Color.WHITE, BORDER, 1, 20)
+        // ----- Gaya (nilai sebenar dari design) -----
+        btnBack.background = shape(Color.WHITE, BORDER, 1.5f, 16)
         btnBack.setOnClickListener { finish() }
-        btnNext.background = shape(PURPLE, radiusDp = 14)
+        btnChange.setOnClickListener { finish() }
+
+        btnNext.background = shape(PURPLE, radiusDp = 18)
+        btnNext.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_arrow_next, 0)
+        btnNext.compoundDrawablePadding = pxOf(6)
+
+        findViewById<View>(R.id.cardSummary).background = shape(PURPLE_LIGHT, radiusDp = 20)
+        findViewById<View>(R.id.avatarBox).background = shape(Color.WHITE, radiusDp = 18)
+
+        // Bar progress: 3 ungu, 1 lavender
+        val llProgress = findViewById<LinearLayout>(R.id.llProgress)
+        for (i in 0 until llProgress.childCount) {
+            llProgress.getChildAt(i).background =
+                shape(if (i < 3) PURPLE else PROGRESS_OFF, radiusDp = 3)
+        }
+
+        // Bar bawah: putih, bucu atas bulat 26
+        val r = pxOf(26).toFloat()
+        findViewById<View>(R.id.bottomBar).background = GradientDrawable().apply {
+            setColor(Color.WHITE)
+            cornerRadii = floatArrayOf(r, r, r, r, 0f, 0f, 0f, 0f)
+        }
+
+        // Legend
+        findViewById<View>(R.id.legendFree).background = shape(Color.WHITE, RING, 1.5f, 3)
+        findViewById<View>(R.id.legendPicked).background = shape(PURPLE, radiusDp = 3)
+        findViewById<View>(R.id.legendFull).background = shape(DISABLED_BG, radiusDp = 3)
+
+        // ----- Kad ringkasan -----
+        tvSummaryTitle.text = "$petName · $serviceName"
+        tvSummarySub.text = "RM${price.toInt()}"
+
+        // Tempoh servis ("90 min · RM50")
+        lifecycleScope.launch {
+            val s = db.serviceDao().getById(serviceId)
+            if (s != null) tvSummarySub.text = "${s.durationMin} min · RM${price.toInt()}"
+        }
+
+        // Gambar pet ikut jenis (kucing / anjing)
+        db.petDao().getByOwner(userId).observe(this) { pets ->
+            val pet = pets.firstOrNull { it.petId == petId } ?: return@observe
+            val res = petImageRes(pet.type)
+            if (res != 0) {
+                ivAvatar.setImageResource(res)
+                ivAvatar.visibility = View.VISIBLE
+                tvAvatar.visibility = View.GONE
+            } else {
+                tvAvatar.text = if (pet.type == "Cat") "🐱" else "🐶"
+            }
+        }
 
         buildDateChips()
-        selectDate(dateChips.first().second)
+        selectDate(dateChips.first().key)
 
         btnNext.setOnClickListener {
             val date = selectedDate
             val time = selectedTime
             if (date == null || time == null) {
-                Toast.makeText(this, "Please pick a time", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "No free time on this day", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
             val next = Intent(this, ReviewActivity::class.java)
@@ -85,46 +151,75 @@ class ChooseSlotActivity : AppCompatActivity() {
             next.putExtra(EXTRA_TIME, time)
             startActivity(next)
         }
+
+        findViewById<View>(R.id.main).applyNunito()
     }
 
-    /** 14 hari bermula hari ini: hari kecil di atas, tarikh besar di bawah. */
+    /** 14 hari bermula hari ini. Lima chip pertama muat tepat selebar skrin (jarak 8). */
     private fun buildDateChips() {
         val fmtKey = SimpleDateFormat("yyyy-MM-dd", Locale.US)
         val fmtDow = SimpleDateFormat("EEE", Locale.ENGLISH)
         val fmtNum = SimpleDateFormat("d", Locale.ENGLISH)
         val cal = Calendar.getInstance()
+        var first: Date? = null
+        var last: Date? = null
+
+        val chipW = (resources.displayMetrics.widthPixels - pxOf(40) - pxOf(8) * 4) / 5
+
         repeat(14) {
             val d = cal.time
+            if (first == null) first = d
+            last = d
             val key = fmtKey.format(d)
-            val dow = fmtDow.format(d)
-            val num = fmtNum.format(d)
 
-            val sp = SpannableString("$dow\n$num")
-            sp.setSpan(RelativeSizeSpan(1.5f), dow.length + 1, sp.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-            sp.setSpan(StyleSpan(Typeface.BOLD), dow.length + 1, sp.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-
-            val chip = TextView(this).apply {
-                text = sp
-                gravity = Gravity.CENTER
+            val tvDow = TextView(this).apply {
+                text = fmtDow.format(d)
                 textSize = 12f
-                layoutParams = LinearLayout.LayoutParams(pxOf(58), pxOf(72)).also { it.marginEnd = pxOf(8) }
+            }
+            val tvNum = TextView(this).apply {
+                text = fmtNum.format(d)
+                textSize = 22f
+                setTypeface(null, Typeface.BOLD)
+                setPadding(0, pxOf(2), 0, 0)
+            }
+            val box = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER
+                layoutParams = LinearLayout.LayoutParams(chipW, pxOf(74)).also { it.marginEnd = pxOf(8) }
+                addView(tvDow)
+                addView(tvNum)
                 setOnClickListener { selectDate(key) }
             }
-            llDates.addView(chip)
-            dateChips.add(chip to key)
+            llDates.addView(box)
+            dateChips.add(DateChip(box, tvDow, tvNum, key))
             dateObjs[key] = d
             cal.add(Calendar.DAY_OF_YEAR, 1)
         }
+        llDates.applyNunito()
+
+        // Label bulan: "Nov – Dec 2026" atau "Nov 2026"
+        val fMonth = SimpleDateFormat("MMM", Locale.ENGLISH)
+        val fYear = SimpleDateFormat("yyyy", Locale.ENGLISH)
+        val m1 = fMonth.format(first!!)
+        val m2 = fMonth.format(last!!)
+        val yr = fYear.format(last!!)
+        tvMonth.text = if (m1 == m2) "$m1 $yr" else "$m1 – $m2 $yr"
     }
 
     private fun selectDate(date: String) {
         selectedDate = date
         selectedTime = null
 
-        dateChips.forEach { (chip, key) ->
-            val on = key == date
-            chip.background = if (on) shape(PURPLE, radiusDp = 14) else shape(Color.WHITE, BORDER, 1, 14)
-            chip.setTextColor(if (on) Color.WHITE else TEXT_DARK)
+        dateChips.forEach { c ->
+            val on = c.key == date
+            c.box.background = if (on) shape(PURPLE, PURPLE, 1.5f, 20)
+            else shape(Color.WHITE, BORDER, 1.5f, 20)
+            val fg = if (on) Color.WHITE else TEXT_DARK
+            c.dow.setTextColor(fg)
+            c.num.setTextColor(fg)
+            // Bayang ungu untuk tarikh yang dipilih
+            c.box.elevation = if (on) pxOf(8).toFloat() else 0f
+            if (Build.VERSION.SDK_INT >= 28) c.box.outlineSpotShadowColor = PURPLE
         }
 
         // Berhenti dengar tarikh lama, mula dengar tarikh baru
@@ -154,10 +249,18 @@ class ChooseSlotActivity : AppCompatActivity() {
         val today = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
         val nowTime = SimpleDateFormat("HH:mm", Locale.US).format(Date())
 
-        for (time in TIMES) {
-            val unavailable = time in closedTimes ||
+        fun isUnavailable(time: String) =
+            time in closedTimes ||
                     time in bookedTimes ||
                     (date == today && time <= nowTime)   // masa yang dah lepas hari ini
+
+        // Pilih slot kosong pertama secara automatik (macam dalam design)
+        val available = TIMES.filter { !isUnavailable(it) }
+        val st = selectedTime
+        if (st == null || st !in available) selectedTime = available.firstOrNull()
+
+        for (time in TIMES) {
+            val unavailable = isUnavailable(time)
             val on = time == selectedTime
 
             val cell = TextView(this).apply {
@@ -169,16 +272,16 @@ class ChooseSlotActivity : AppCompatActivity() {
                 isClickable = !unavailable
                 when {
                     unavailable -> {
-                        background = shape(DISABLED_BG, radiusDp = 12)
-                        setTextColor(TEXT_GREY)
+                        background = shape(DISABLED_BG, DISABLED_BG, 1.5f, 16)
+                        setTextColor(DISABLED_TEXT)
                         paintFlags = paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
                     }
                     on -> {
-                        background = shape(PURPLE, radiusDp = 12)
+                        background = shape(PURPLE, PURPLE, 1.5f, 16)
                         setTextColor(Color.WHITE)
                     }
                     else -> {
-                        background = shape(Color.WHITE, PURPLE, 1, 12)
+                        background = shape(Color.WHITE, RING, 1.5f, 16)
                         setTextColor(TEXT_DARK)
                     }
                 }
@@ -192,11 +295,12 @@ class ChooseSlotActivity : AppCompatActivity() {
                 GridLayout.spec(GridLayout.UNDEFINED, 1f)
             ).also {
                 it.width = 0
-                it.height = pxOf(48)
-                it.setMargins(pxOf(4), pxOf(4), pxOf(4), pxOf(4))
+                it.height = pxOf(50)
+                it.setMargins(pxOf(5), pxOf(5), pxOf(5), pxOf(5))
             }
             glSlots.addView(cell, lp)
         }
+        glSlots.applyNunito()
         updateBottom()
     }
 
@@ -208,7 +312,7 @@ class ChooseSlotActivity : AppCompatActivity() {
             val dateText = if (d != null) SimpleDateFormat("EEE, d MMM", Locale.ENGLISH).format(d) else date
             "$dateText · ${displayTime(time)}"
         } else {
-            "Pick a time"
+            "No free time"
         }
     }
 
@@ -222,7 +326,7 @@ class ChooseSlotActivity : AppCompatActivity() {
         const val EXTRA_DATE = "date"   // format yyyy-MM-dd
         const val EXTRA_TIME = "time"   // format HH:mm
 
-        // Slot masa yang ditawarkan. Ubah senarai ini kalau nak waktu lain.
+        // Slot masa yang ditawarkan (sama dengan design)
         private val TIMES = listOf(
             "09:00", "10:00", "11:00", "12:00", "14:00",
             "15:00", "16:00", "17:00", "18:00"

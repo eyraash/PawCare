@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -45,23 +46,26 @@ class ChooseServiceActivity : AppCompatActivity() {
         llServices = findViewById(R.id.llServices)
         tvBottomLabel = findViewById(R.id.tvBottomLabel)
         tvBottomPrice = findViewById(R.id.tvBottomPrice)
-        val btnBack = findViewById<TextView>(R.id.btnBack)
+        val btnBack = findViewById<ImageView>(R.id.btnBack)
         val btnNext = findViewById<TextView>(R.id.btnNext)
 
-        // ----- Gaya -----
-        btnBack.background = shape(Color.WHITE, BORDER, 1, 14)
+        // ----- Gaya (nilai sebenar dari design) -----
+        btnBack.background = shape(Color.WHITE, BORDER, 1.5f, 16)
         btnBack.setOnClickListener { finish() }
-        btnNext.background = shape(PURPLE, radiusDp = 16)
 
-        // Bar progress: 2 ungu, 2 lavender, hujung bulat
+        btnNext.background = shape(PURPLE, radiusDp = 18)
+        btnNext.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_arrow_next, 0)
+        btnNext.compoundDrawablePadding = pxOf(6)
+
+        // Bar progress: 2 ungu, 2 lavender
         val llProgress = findViewById<LinearLayout>(R.id.llProgress)
         for (i in 0 until llProgress.childCount) {
             llProgress.getChildAt(i).background =
-                shape(if (i < 2) PURPLE else Color.parseColor("#D9D0F0"), radiusDp = 2)
+                shape(if (i < 2) PURPLE else PROGRESS_OFF, radiusDp = 3)
         }
 
-        // Bar bawah: putih, bucu atas bulat
-        val r = pxOf(24).toFloat()
+        // Bar bawah: putih, bucu atas bulat 26
+        val r = pxOf(26).toFloat()
         findViewById<View>(R.id.bottomBar).background = GradientDrawable().apply {
             setColor(Color.WHITE)
             cornerRadii = floatArrayOf(r, r, r, r, 0f, 0f, 0f, 0f)
@@ -105,9 +109,10 @@ class ChooseServiceActivity : AppCompatActivity() {
         }
 
         updateBottom()
+        findViewById<View>(R.id.main).applyNunito()
     }
 
-    /** Chip pet: gambar dalam kotak putih + nama. Yang dipilih lavender dengan border ungu. */
+    /** Chip pet: tinggi 64, gambar 48 dalam kotak putih. Yang dipilih lavender dengan border ungu 2. */
     private fun renderPets() {
         llPets.removeAllViews()
         pets.forEach { pet ->
@@ -116,12 +121,11 @@ class ChooseServiceActivity : AppCompatActivity() {
             val chip = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
-                setPadding(pxOf(8), pxOf(8), pxOf(20), pxOf(8))
-                background = if (on) shape(PURPLE_LIGHT, PURPLE, 2, 18)
-                else shape(Color.WHITE, BORDER, 1, 18)
+                setPadding(pxOf(8), 0, pxOf(16), 0)
+                background = if (on) shape(PURPLE_LIGHT, PURPLE, 2, 20)
+                else shape(Color.WHITE, BORDER, 1.5f, 20)
                 layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
+                    LinearLayout.LayoutParams.WRAP_CONTENT, pxOf(64)
                 ).also { it.marginEnd = pxOf(10) }
                 setOnClickListener {
                     selectedPet = pet
@@ -130,17 +134,27 @@ class ChooseServiceActivity : AppCompatActivity() {
                 }
             }
 
-            chip.addView(TextView(this).apply {
-                text = if (pet.type == "Cat") "🐱" else "🐶"
-                textSize = 22f
-                gravity = Gravity.CENTER
-                background = shape(Color.WHITE, radiusDp = 12)
-                layoutParams = LinearLayout.LayoutParams(pxOf(44), pxOf(44))
-            })
+            val imgRes = petImageRes(pet.type)
+            if (imgRes != 0) {
+                chip.addView(ImageView(this).apply {
+                    setImageResource(imgRes)
+                    scaleType = ImageView.ScaleType.FIT_CENTER
+                    background = shape(Color.WHITE, radiusDp = 16)
+                    layoutParams = LinearLayout.LayoutParams(pxOf(48), pxOf(48))
+                })
+            } else {
+                chip.addView(TextView(this).apply {
+                    text = if (pet.type == "Cat") "🐱" else "🐶"
+                    textSize = 24f
+                    gravity = Gravity.CENTER
+                    background = shape(Color.WHITE, radiusDp = 16)
+                    layoutParams = LinearLayout.LayoutParams(pxOf(48), pxOf(48))
+                })
+            }
 
             chip.addView(TextView(this).apply {
                 text = pet.name
-                textSize = 15f
+                textSize = 16f
                 setTypeface(null, Typeface.BOLD)
                 setTextColor(TEXT_DARK)
                 layoutParams = LinearLayout.LayoutParams(
@@ -151,6 +165,7 @@ class ChooseServiceActivity : AppCompatActivity() {
 
             llPets.addView(chip)
         }
+        llPets.applyNunito()
     }
 
     /** Kad servis ikut urutan design. Yang pertama dipilih secara automatik. */
@@ -180,14 +195,14 @@ class ChooseServiceActivity : AppCompatActivity() {
             val on = s.serviceId == selectedService?.serviceId
             val row = LayoutInflater.from(this).inflate(R.layout.item_service, llServices, false)
 
-            row.background = if (on) shape(PURPLE_LIGHT, PURPLE, 2, 18)
-            else shape(Color.WHITE, BORDER, 1, 18)
+            row.background = if (on) shape(SELECTED_BG, PURPLE, 2, 20)
+            else shape(Color.WHITE, CARD_BORDER, 1.5f, 20)
 
-            // Ikon dalam kotak berwarna (warna ikut servis)
-            val (icon, tint) = iconFor(s.name)
-            val tvIcon = row.findViewById<TextView>(R.id.tvIcon)
-            tvIcon.text = icon
-            tvIcon.background = shape(tint, radiusDp = 12)
+            // Ikon garisan dalam kotak berwarna (46dp, bucu 15)
+            val (iconRes, iconBg) = iconFor(s.name)
+            val ivIcon = row.findViewById<ImageView>(R.id.ivIcon)
+            ivIcon.setImageResource(iconRes)
+            ivIcon.background = shape(iconBg, radiusDp = 15)
 
             val tvName = row.findViewById<TextView>(R.id.tvName)
             tvName.text = s.name
@@ -198,24 +213,23 @@ class ChooseServiceActivity : AppCompatActivity() {
             else "${s.description} · ${s.durationMin} min"
             tvDesc.setTextColor(TEXT_GREY)
 
-            // Harga ungu di kanan
             val tvPrice = row.findViewById<TextView>(R.id.tvPrice)
             tvPrice.text = "RM${s.price.toInt()}"
-            tvPrice.setTextColor(PURPLE)
+            tvPrice.setTextColor(PURPLE_TEXT)
 
-            // Bulatan radio: yang dipilih ada titik ungu di tengah
+            // Radio: dipilih = cincin ungu tebal 6 dengan tengah putih; tidak = cincin lavender 2
             row.findViewById<View>(R.id.vRadio).background = if (on) {
                 val layers = LayerDrawable(
                     arrayOf(
-                        shape(Color.WHITE, PURPLE, 2, oval = true),
-                        shape(PURPLE, oval = true)
+                        shape(PURPLE, oval = true),
+                        shape(Color.WHITE, oval = true)
                     )
                 )
-                val inset = pxOf(5)
+                val inset = pxOf(6)
                 layers.setLayerInset(1, inset, inset, inset, inset)
                 layers
             } else {
-                shape(Color.WHITE, BORDER, 2, oval = true)
+                shape(Color.WHITE, RING, 2, oval = true)
             }
 
             row.setOnClickListener {
@@ -224,6 +238,7 @@ class ChooseServiceActivity : AppCompatActivity() {
             }
             llServices.addView(row)
         }
+        llServices.applyNunito()
         updateBottom()
     }
 
@@ -239,13 +254,13 @@ class ChooseServiceActivity : AppCompatActivity() {
         }
     }
 
-    /** Ikon dan warna kotak ikut servis. */
-    private fun iconFor(name: String): Pair<String, Int> = when {
-        name.contains("Groom", true) -> "✂️" to Color.parseColor("#EFE9FB")
-        name.contains("Bath", true) -> "💧" to Color.parseColor("#DDF3EC")
-        name.contains("Vet", true) -> "🩺" to Color.parseColor("#E1EBFB")
-        name.contains("Vacc", true) -> "💉" to Color.parseColor("#FFE9DA")
-        else -> "🐾" to Color.parseColor("#EFE9FB")
+    /** Ikon (drawable) dan warna latar kotak ikon ikut servis. */
+    private fun iconFor(name: String): Pair<Int, Int> = when {
+        name.contains("Groom", true) -> R.drawable.ic_svc_groom to Color.parseColor("#EDE7F8")
+        name.contains("Bath", true) -> R.drawable.ic_svc_bath to Color.parseColor("#DDF3F0")
+        name.contains("Vet", true) -> R.drawable.ic_svc_vet to Color.parseColor("#E2ECFD")
+        name.contains("Vacc", true) -> R.drawable.ic_svc_vaccine to Color.parseColor("#FFEDDC")
+        else -> R.drawable.ic_svc_groom to Color.parseColor("#EDE7F8")
     }
 
     companion object {
