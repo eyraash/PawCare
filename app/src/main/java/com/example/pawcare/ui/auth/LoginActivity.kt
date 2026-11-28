@@ -4,6 +4,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.text.InputType
 import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.ImageButton
@@ -121,24 +123,34 @@ class LoginActivity : AppCompatActivity() {
         tabOwner.textColor(if (admin) R.color.muted else R.color.ink)
         tabAdmin.textColor(if (admin) R.color.ink else R.color.muted)
         btnLogin.text = getString(if (admin) R.string.login_as_admin else R.string.login)
-        etEmail.hint = if (admin) "admin@pawcare.com" else "Email Address"
+        // Admin: guna username "admin". User: guna email.
+        etEmail.hint = if (admin) "Username" else "Email Address"
+        etEmail.inputType = if (admin) InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_NORMAL
+        else InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
+        (etEmail.parent as? ViewGroup)?.getChildAt(0)?.let { icon ->
+            if (icon is ImageView) icon.setImageResource(if (admin) R.drawable.ic_nav_profile else R.drawable.ic_mail)
+        }
+        // Kosongkan medan bila tukar tab (email user tak sesuai untuk admin, dan sebaliknya)
+        if (playSound) etEmail.text.clear() else if (admin) etEmail.text.clear()
         rowSignUp.visibility = if (admin) View.GONE else View.VISIBLE
         tvAdminNote.visibility = if (admin) View.VISIBLE else View.GONE
     }
 
     private fun doLogin() {
-        val email = etEmail.text.toString().trim().lowercase(Locale.ROOT)
+        val input = etEmail.text.toString().trim().lowercase(Locale.ROOT)
         val password = etPassword.text.toString()
-        if (email.isEmpty() || password.isEmpty()) {
-            showError("Please enter your email and password")
+        if (input.isEmpty() || password.isEmpty()) {
+            showError(if (adminMode) "Please enter your username and password" else "Please enter your email and password")
             return
         }
+        // Admin taip username sahaja (contoh "admin") → akaun admin@pawcare.com
+        val email = if (adminMode && !input.contains('@')) "$input@pawcare.com" else input
         btnLogin.isEnabled = false
         lifecycleScope.launch {
             val user = AppDatabase.get(this@LoginActivity).userDao().login(email, password)
             btnLogin.isEnabled = true
             when {
-                user == null -> showError("Wrong email or password")
+                user == null -> showError(if (adminMode) "Wrong username or password" else "Wrong email or password")
                 adminMode && user.role != User.ROLE_ADMIN -> showError("This is not an admin account")
                 !adminMode && user.role == User.ROLE_ADMIN -> showError("Choose the Admin tab to log in as admin")
                 else -> {
@@ -156,6 +168,11 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun goHome(role: String?) {
+        // Pilihan dark mode disimpan ikut akaun user → pakai selepas login
+        val dark = role != User.ROLE_ADMIN && Session(this).darkModeRequested
+        AppCompatDelegate.setDefaultNightMode(
+            if (dark) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
+        )
         val target = if (role == User.ROLE_ADMIN) AdminHomeActivity::class.java else MainActivity::class.java
         startActivity(Intent(this, target))
         finish()

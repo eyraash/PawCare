@@ -24,6 +24,7 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.widget.doAfterTextChanged
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -50,6 +51,8 @@ class AdminBookingsActivity : AppCompatActivity() {
     private lateinit var chips: Map<String, TextView>
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Bahagian admin sentiasa tema cerah (tak ikut dark mode user)
+        delegate.localNightMode = AppCompatDelegate.MODE_NIGHT_NO
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_admin_bookings)
