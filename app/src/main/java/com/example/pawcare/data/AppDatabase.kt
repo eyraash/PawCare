@@ -71,13 +71,13 @@ private val SEED = listOf(
     "INSERT INTO Pet (ownerId, name, type, breed, age, weightKg, gender) VALUES (3, 'Max', 'Dog', 'Golden Retriever', 3, 28.0, 'Male')",
     "INSERT INTO Pet (ownerId, name, type, breed, age, weightKg, gender) VALUES (4, 'Milo', 'Cat', 'British Shorthair', 4, 5.1, 'Male')",
     "INSERT INTO Pet (ownerId, name, type, breed, age, weightKg, gender) VALUES (5, 'Coco', 'Dog', 'Poodle', 2, 6.0, 'Female')",
+    "INSERT INTO Pet (ownerId, name, type, breed, age, weightKg, gender) VALUES (2, 'Max', 'Dog', 'Golden Retriever', 3, 28.0, 'Male')",
 
     // ---- Service ----
-    "INSERT INTO Service (name, description, price, durationMin, forCats, forDogs, active) VALUES ('Full Grooming', 'Bath, haircut, nail trim and ear cleaning', 50, 90, 1, 1, 1)",
-    "INSERT INTO Service (name, description, price, durationMin, forCats, forDogs, active) VALUES ('Vet Checkup', 'General health check by our vet', 35, 30, 1, 1, 1)",
-    "INSERT INTO Service (name, description, price, durationMin, forCats, forDogs, active) VALUES ('Bath & Dry', 'Shampoo, blow dry and brushing', 30, 45, 1, 1, 1)",
-    "INSERT INTO Service (name, description, price, durationMin, forCats, forDogs, active) VALUES ('Vaccination', 'Yearly vaccine shots', 60, 20, 1, 1, 0)",
-
+    "INSERT INTO Service (name, description, price, durationMin, forCats, forDogs, active) VALUES ('Full Grooming', 'Bath, trim & nails', 50, 90, 1, 1, 1)",
+    "INSERT INTO Service (name, description, price, durationMin, forCats, forDogs, active) VALUES ('Vet Checkup', 'Health check', 35, 30, 1, 1, 1)",
+    "INSERT INTO Service (name, description, price, durationMin, forCats, forDogs, active) VALUES ('Bath & Dry', 'Shampoo & blow dry', 30, 45, 1, 1, 1)",
+    "INSERT INTO Service (name, description, price, durationMin, forCats, forDogs, active) VALUES ('Vaccination', 'Yearly shots', 60, 20, 1, 1, 1)",
     // ---- Staff ----
     "INSERT INTO Staff (name, onDuty) VALUES ('Dr. Aisyah', 1)",
     "INSERT INTO Staff (name, onDuty) VALUES ('Faris', 1)",
