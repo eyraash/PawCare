@@ -100,7 +100,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Choose a service"
+                android:text="Choose services (one or more)"
                 android:textColor="#2E2560"
                 android:textSize="17sp"
                 android:textStyle="bold" />

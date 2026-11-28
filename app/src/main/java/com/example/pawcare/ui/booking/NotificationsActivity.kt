@@ -1,11 +1,13 @@
 package com.example.pawcare.ui.booking
 
 import android.content.Context
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -14,9 +16,11 @@ import com.example.pawcare.data.AppDatabase
 import com.example.pawcare.data.Booking
 import com.example.pawcare.data.BookingDetail
 import com.example.pawcare.util.Session
+import com.example.pawcare.util.Sound
 import java.text.SimpleDateFormat
 import java.util.Locale
 
+/** Notifications – ikut mockup V3. */
 class NotificationsActivity : AppCompatActivity() {
 
     private lateinit var llList: LinearLayout
@@ -32,9 +36,8 @@ class NotificationsActivity : AppCompatActivity() {
         llList = findViewById(R.id.llList)
         tvEmpty = findViewById(R.id.tvEmpty)
 
-        val btnBack = findViewById<TextView>(R.id.btnBack)
-        btnBack.background = shape(Color.WHITE, BORDER, 1, 20)
-        btnBack.setOnClickListener { finish() }
+        findViewById<View>(R.id.btnBack).setOnClickListener { finish() }
+        findViewById<View>(R.id.main).applyNunito()
 
         // TEMP untuk test: kalau belum login, guna akaun Aina (id 2). Buang bila dah sambung dengan Login.
         val userId = Session(this).userId.let { if (it == -1) 2 else it }
@@ -45,6 +48,7 @@ class NotificationsActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.btnMarkRead).setOnClickListener {
             val keys = all.map { keyOf(it) }.toSet()
             prefs.edit().putStringSet(KEY_READ, keys).apply()
+            Sound.tap(this)
             render()
         }
 
@@ -67,11 +71,11 @@ class NotificationsActivity : AppCompatActivity() {
         val earlier = all.filter { it.status != Booking.PENDING && it.status != Booking.CONFIRMED }
 
         if (upcoming.isNotEmpty()) {
-            addHeader("UPCOMING")
+            addHeader("Upcoming")
             upcoming.forEach { addCard(it, keyOf(it) !in read) }
         }
         if (earlier.isNotEmpty()) {
-            addHeader("EARLIER")
+            addHeader("Earlier")
             earlier.forEach { addCard(it, keyOf(it) !in read) }
         }
     }
@@ -79,89 +83,70 @@ class NotificationsActivity : AppCompatActivity() {
     private fun addHeader(text: String) {
         llList.addView(TextView(this).apply {
             this.text = text
-            textSize = 11f
+            textSize = 13f
+            letterSpacing = 0.04f
             setTypeface(null, Typeface.BOLD)
             setTextColor(TEXT_GREY)
-            setPadding(pxOf(4), pxOf(8), 0, pxOf(8))
+            setPadding(0, pxOf(10), 0, pxOf(10))
+            applyNunito()
         })
     }
 
     private fun addCard(b: BookingDetail, unread: Boolean) {
-        val (icon, title, message) = describe(b)
+        val n = describe(b)
+        val card = layoutInflater.inflate(R.layout.item_notification, llList, false)
 
-        val card = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.TOP
-            setPadding(pxOf(14), pxOf(14), pxOf(14), pxOf(14))
-            background = if (unread) shape(PURPLE_LIGHT, BORDER, 1, 16)
-            else shape(Color.WHITE, BORDER, 1, 16)
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            ).also { it.bottomMargin = pxOf(10) }
-            setOnClickListener {
-                // Tekan satu kad = tanda dibaca
-                val set = (prefs.getStringSet(KEY_READ, emptySet()) ?: emptySet()).toMutableSet()
-                set.add(keyOf(b))
-                prefs.edit().putStringSet(KEY_READ, set).apply()
-                render()
-            }
+        // Kad: belum dibaca = lavender, dah dibaca = putih
+        card.background = if (unread) shape(Color.parseColor("#F7F4FD"), Color.parseColor("#DCD2F2"), 1.5f, 20)
+        else shape(Color.WHITE, CARD_BORDER, 1.5f, 20)
+
+        card.findViewById<View>(R.id.notifIconBox).background = shape(n.iconBg, radiusDp = 14)
+        card.findViewById<ImageView>(R.id.ivNotif).apply {
+            setImageResource(n.icon)
+            imageTintList = ColorStateList.valueOf(n.iconFg)
         }
+        card.findViewById<TextView>(R.id.tvNotifTitle).text = n.title
+        card.findViewById<TextView>(R.id.tvNotifBody).text = n.body
+        card.findViewById<TextView>(R.id.tvNotifTime).text = shortDate(b.date)
+        card.findViewById<View>(R.id.vUnread).visibility = if (unread) View.VISIBLE else View.GONE
 
-        // Ikon dalam bulatan
-        card.addView(TextView(this).apply {
-            text = icon
-            textSize = 18f
-            gravity = Gravity.CENTER
-            background = shape(Color.WHITE, radiusDp = 20, oval = true)
-            layoutParams = LinearLayout.LayoutParams(pxOf(40), pxOf(40))
-        })
-
-        // Tajuk + mesej
-        val texts = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-                .also { it.marginStart = pxOf(12) }
+        card.setOnClickListener {
+            // Tekan satu kad = tanda dibaca
+            if (unread) Sound.tap(this)
+            val set = (prefs.getStringSet(KEY_READ, emptySet()) ?: emptySet()).toMutableSet()
+            set.add(keyOf(b))
+            prefs.edit().putStringSet(KEY_READ, set).apply()
+            render()
         }
-        texts.addView(TextView(this).apply {
-            text = title
-            textSize = 14f
-            setTypeface(null, Typeface.BOLD)
-            setTextColor(TEXT_DARK)
-        })
-        texts.addView(TextView(this).apply {
-            text = message
-            textSize = 12f
-            setTextColor(TEXT_GREY)
-            setPadding(0, pxOf(2), 0, 0)
-        })
-        card.addView(texts)
-
-        // Titik ungu untuk yang belum dibaca
-        if (unread) {
-            card.addView(View(this).apply {
-                background = shape(PURPLE, radiusDp = 4, oval = true)
-                layoutParams = LinearLayout.LayoutParams(pxOf(8), pxOf(8)).also {
-                    it.topMargin = pxOf(6)
-                    it.marginStart = pxOf(8)
-                }
-            })
-        }
-
+        card.applyNunito()
         llList.addView(card)
     }
 
+    private class Notif(val icon: Int, val iconBg: Int, val iconFg: Int, val title: String, val body: String)
+
     /** Tentukan ikon, tajuk dan mesej ikut status booking. */
-    private fun describe(b: BookingDetail): Triple<String, String, String> {
+    private fun describe(b: BookingDetail): Notif {
         val what = "${b.petName}'s ${b.serviceName}"
-        val whenText = "${prettyDate(b.date)}, ${prettyTime(b.time)}"
+        val whenText = "${prettyDate(b.date)} at ${prettyTime(b.time)}"
+        fun c(hex: String) = Color.parseColor(hex)
         return when (b.status) {
-            Booking.PENDING -> Triple("⏳", "Booking received", "$what on $whenText is waiting for approval.")
-            Booking.CONFIRMED -> Triple("✅", "Booking approved", "$what on $whenText is confirmed. See you soon!")
-            Booking.DONE -> Triple("⭐", "Visit completed", "$what is done. Hope ${b.petName} enjoyed it!")
-            Booking.CANCELLED -> Triple("❌", "Booking cancelled", "$what on $whenText was cancelled.")
-            else -> Triple("⚠️", "Booking not accepted", "Sorry, $what on $whenText could not be accepted.")
+            Booking.PENDING -> Notif(R.drawable.ic_clock, c("#EDE7F8"), c("#5B47A8"),
+                "Booking received", "$what on $whenText is waiting for approval.")
+            Booking.CONFIRMED -> Notif(R.drawable.ic_check_thick, c("#DFF4E7"), c("#1E6B3A"),
+                "Booking approved", "$what on $whenText is confirmed.")
+            Booking.DONE -> Notif(R.drawable.ic_star, c("#FFF4CC"), c("#8A6100"),
+                "Visit completed", "$what is done. Hope ${b.petName} enjoyed it!")
+            Booking.CANCELLED -> Notif(R.drawable.ic_close, c("#FDE4E4"), c("#A12424"),
+                "Booking cancelled", "$what on $whenText was cancelled.")
+            else -> Notif(R.drawable.ic_close, c("#FDE4E4"), c("#A12424"),
+                "Booking not accepted", "Sorry, $what on $whenText could not be accepted.")
         }
+    }
+
+    /** "2026-11-28" -> "28 Nov" */
+    private fun shortDate(date: String): String {
+        val parsed = SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(date) ?: return date
+        return SimpleDateFormat("d MMM", Locale.ENGLISH).format(parsed)
     }
 
     private fun prettyDate(date: String): String {

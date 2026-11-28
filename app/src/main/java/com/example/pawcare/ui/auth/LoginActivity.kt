@@ -12,6 +12,7 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.lifecycleScope
 import com.example.pawcare.MainActivity
 import com.example.pawcare.R
@@ -19,6 +20,7 @@ import com.example.pawcare.data.AppDatabase
 import com.example.pawcare.data.User
 import com.example.pawcare.ui.admin.AdminHomeActivity
 import com.example.pawcare.util.Session
+import com.example.pawcare.work.Reminders
 import com.example.pawcare.util.Sound
 import com.example.pawcare.util.padForSystemBars
 import com.example.pawcare.util.textColor
@@ -55,7 +57,14 @@ class LoginActivity : AppCompatActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Dark mode ikut pilihan user (suis dalam Profile). Default: cerah.
+        AppCompatDelegate.setDefaultNightMode(
+            if (Session(this).darkModeRequested) AppCompatDelegate.MODE_NIGHT_YES
+            else AppCompatDelegate.MODE_NIGHT_NO
+        )
         super.onCreate(savedInstanceState)
+        // BACKGROUND TASK: semakan harian admin (WorkManager, berulang setiap hari)
+        Reminders.scheduleDailyCheck(this)
         session = Session(this)
 
         // Auto-login kalau "Remember me" ditick sebelum ini (SharedPreferences)

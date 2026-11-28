@@ -1,13 +1,19 @@
 package com.example.pawcare.ui.user
 
 import android.content.Intent
+import android.graphics.Color
 import android.view.View
+import android.view.ViewGroup
+import android.widget.LinearLayout
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.pawcare.MainActivity
 import com.example.pawcare.R
+import com.example.pawcare.ui.booking.ChooseServiceActivity
 import com.example.pawcare.ui.booking.MyBookingsActivity
 
 internal fun View.padForOwnerForm() {
@@ -29,35 +35,79 @@ internal fun AppCompatActivity.ownerMessage(message: String) {
     Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
 }
 
+/**
+ * Bar navigasi bawah untuk semua skrin user – gaya ikut mockup V3:
+ * ikon + label, butang "+" ungu terapung di tengah (terus ke Book a slot).
+ */
 internal fun AppCompatActivity.ownerNav(active: Int) {
-    val destinations = mapOf(
-        R.id.navHome to MainActivity::class.java,
-        R.id.navPets to PetsActivity::class.java,
-        R.id.navAdd to AddPetActivity::class.java,
-        R.id.navBookings to MyBookingsActivity::class.java,
-        R.id.navProfile to ProfileActivity::class.java
+    val dp = resources.displayMetrics.density
+    fun px(v: Int) = (v * dp).toInt()
+
+    data class NavItem(val id: Int, val dest: Class<*>, val label: String, val icon: Int)
+    val items = listOf(
+        NavItem(R.id.navHome, MainActivity::class.java, "Home", R.drawable.ic_nav_home),
+        NavItem(R.id.navPets, PetsActivity::class.java, "Pets", R.drawable.ic_nav_pets),
+        NavItem(R.id.navAdd, ChooseServiceActivity::class.java, "", R.drawable.ic_plus),
+        NavItem(R.id.navBookings, MyBookingsActivity::class.java, "Bookings", R.drawable.ic_nav_bookings),
+        NavItem(R.id.navProfile, ProfileActivity::class.java, "Profile", R.drawable.ic_nav_profile)
     )
-    destinations.forEach { (id, destination) ->
-        val view = findViewById<View>(id)
-        view.isSelected = id == active
-        if (id == R.id.navAdd) {
-            view.elevation = 6 * resources.displayMetrics.density
-            (view.layoutParams as? android.widget.LinearLayout.LayoutParams)?.let { params ->
-                params.weight = 0f
-                params.width = (52 * resources.displayMetrics.density).toInt()
-                view.layoutParams = params
+
+    // Bekas bar: putih dengan garis nipis di atas; jangan potong butang "+" yang terapung
+    val bar = findViewById<View>(R.id.navHome).parent as ViewGroup
+    bar.setBackgroundResource(R.drawable.bg_owner_nav)
+    bar.setPadding(px(4), px(8), px(4), px(10))
+    bar.clipChildren = false
+    bar.clipToPadding = false
+    (bar.parent as? ViewGroup)?.clipChildren = false
+
+    val purple = Color.parseColor("#6750A4")
+    val grey = Color.parseColor("#5E5873")
+
+    items.forEach { item ->
+        val view = findViewById<TextView>(item.id)
+        val on = item.id == active
+        view.isSelected = on
+        view.stateListAnimator = null
+
+        if (item.id == R.id.navAdd) {
+            view.text = ""
+            view.setBackgroundResource(R.drawable.bg_owner_nav_add)
+            view.elevation = px(8).toFloat()
+            view.translationY = -px(18).toFloat()
+            view.contentDescription = "Book a slot"
+            val plus = ContextCompat.getDrawable(this, item.icon)!!.mutate()
+            plus.setBounds(0, 0, px(26), px(26))
+            view.setCompoundDrawables(null, plus, null, null)
+            view.setPadding(0, px(16), 0, 0)
+            (view.layoutParams as? LinearLayout.LayoutParams)?.let { p ->
+                p.weight = 0f
+                p.width = px(58)
+                p.height = px(58)
+                p.marginStart = px(6)
+                p.marginEnd = px(6)
+                view.layoutParams = p
             }
         } else {
-            view.stateListAnimator = null
+            val color = if (on) purple else grey
+            view.text = item.label
+            view.textSize = 11f
+            view.setTextColor(color)
             view.elevation = 0f
+            val icon = ContextCompat.getDrawable(this, item.icon)!!.mutate()
+            icon.setTint(color)
+            icon.setBounds(0, 0, px(24), px(24))
+            view.setCompoundDrawables(null, icon, null, null)
+            view.compoundDrawablePadding = px(3)
+            view.setPadding(0, px(2), 0, 0)
             val ripple = android.util.TypedValue()
-            theme.resolveAttribute(android.R.attr.selectableItemBackground, ripple, true)
+            theme.resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, ripple, true)
             view.setBackgroundResource(ripple.resourceId)
         }
-        if (id != active) {
+
+        if (!on) {
             view.setOnClickListener {
-                val intent = Intent(this, destination)
-                if (id != R.id.navAdd && id != R.id.navBookings) {
+                val intent = Intent(this, item.dest)
+                if (item.id != R.id.navAdd && item.id != R.id.navBookings) {
                     intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                 }
                 startActivity(intent)

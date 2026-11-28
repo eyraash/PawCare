@@ -8,8 +8,8 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
-    entities = [User::class, Pet::class, Service::class, Staff::class, Booking::class, ClosedSlot::class],
-    version = 2,
+    entities = [User::class, Pet::class, Service::class, Staff::class, Booking::class, ClosedSlot::class, BookingService::class, BookingPayment::class],
+    version = 4,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -30,6 +30,27 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        /** v3: tambah jadual BookingService (satu booking, banyak servis). Data lama kekal. */
+        private val bookingServiceMigration = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `BookingService` (`bookingId` INTEGER NOT NULL, " +
+                            "`serviceId` INTEGER NOT NULL, PRIMARY KEY(`bookingId`, `serviceId`))"
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_BookingService_serviceId` ON `BookingService` (`serviceId`)")
+            }
+        }
+
+        /** v4: tambah jadual BookingPayment (cara bayar). Data lama kekal. */
+        private val bookingPaymentMigration = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `BookingPayment` (`bookingId` INTEGER NOT NULL, " +
+                            "`method` TEXT NOT NULL, `paid` INTEGER NOT NULL, PRIMARY KEY(`bookingId`))"
+                )
+            }
+        }
+
         @Volatile
         private var INSTANCE: AppDatabase? = null
 
@@ -41,7 +62,7 @@ abstract class AppDatabase : RoomDatabase() {
                     "pawcare.db"
                 )
                     .addCallback(SeedCallback)
-                    .addMigrations(ownerProfileMigration)
+                    .addMigrations(ownerProfileMigration, bookingServiceMigration, bookingPaymentMigration)
                     // Kalau ubah Entity: naikkan "version" di atas. Data lama dipadam & contoh dimasukkan semula.
                     .fallbackToDestructiveMigration(true)
                     .build()

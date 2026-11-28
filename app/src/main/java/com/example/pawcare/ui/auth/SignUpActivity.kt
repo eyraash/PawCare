@@ -1,10 +1,13 @@
 package com.example.pawcare.ui.auth
 
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import com.example.pawcare.R
+import com.example.pawcare.ui.booking.applyNunito
 import com.example.pawcare.ui.user.padForOwnerForm
 import com.example.pawcare.data.AppDatabase
 import com.example.pawcare.data.User
@@ -28,6 +31,7 @@ class SignUpActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_sign_up)
         findViewById<View>(R.id.root).padForOwnerForm()
+        findViewById<View>(R.id.root).applyNunito()   // font Nunito macam mockup
 
         val name = findViewById<EditText>(R.id.etName)
         val email = findViewById<EditText>(R.id.etEmail)
@@ -38,12 +42,21 @@ class SignUpActivity : AppCompatActivity() {
         fun updateStrength(secret: String) {
             val score = if (secret.isBlank()) 0 else if (secret.length < 8) 1 else {
                 2 + (if (secret.any(Char::isDigit)) 1 else 0) +
-                    (if (secret.any { !it.isLetterOrDigit() && !it.isWhitespace() }) 1 else 0)
+                        (if (secret.any { !it.isLetterOrDigit() && !it.isWhitespace() }) 1 else 0)
             }
+            // Warna & label ikut mockup: merah → oren → ungu → hijau
+            val colors = listOf("#E5484D", "#F59E0B", "#8B76D6", "#1E6B3A")
+            val labels = listOf("Too short", "Weak", "Good", "Strong")
+            val color = if (score > 0) Color.parseColor(colors[score - 1]) else Color.parseColor("#E7E3EE")
             segments.forEachIndexed { index, id ->
-                findViewById<View>(id).setBackgroundResource(
-                    if (index < score) R.drawable.pc_primary else R.drawable.pc_soft
-                )
+                findViewById<View>(id).background = GradientDrawable().apply {
+                    cornerRadius = 3 * resources.displayMetrics.density
+                    setColor(if (index < score) color else Color.parseColor("#E7E3EE"))
+                }
+            }
+            findViewById<TextView>(R.id.tvStrength).apply {
+                text = if (score > 0) labels[score - 1] else ""
+                setTextColor(color)
             }
         }
         password.doAfterTextChanged { updateStrength(it.toString()) }

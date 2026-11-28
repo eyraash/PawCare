@@ -1,166 +1,201 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root"
+<!-- Edit Profile – ikut mockup V3 -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:background="#F8F7FC">
-    <LinearLayout android:layout_width="match_parent"
+    android:background="#FBFAFF"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
-        <LinearLayout android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
-            <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnBack"
-                android:layout_width="42dp"
-                android:layout_height="42dp"
-                android:layout_marginTop="0dp"
-                android:paddingHorizontal="14dp"
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                android:background="@drawable/pc_input"
-                android:backgroundTint="@null"
-                android:text="‹"
-                android:textAllCaps="false"
-                android:textStyle="bold"
-                android:textColor="#292051"
-                android:textSize="24sp"
-                android:contentDescription="Back"
-                android:layout_marginEnd="12dp" />
+        android:paddingStart="20dp"
+        android:paddingTop="28dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="28dp">
 
-            <TextView android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <ImageView
+                android:id="@+id/btnBack"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_rv_back"
+                android:clickable="true"
+                android:contentDescription="Back"
+                android:focusable="true"
+                android:padding="12dp"
+                android:src="@drawable/ic_back" />
+            <TextView
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
                 android:text="Edit Profile"
-                android:textSize="27sp"
-                android:textColor="#292051"
+                android:textColor="#2E2560"
+                android:textSize="22sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <Space android:layout_width="match_parent"
-            android:layout_height="18dp" />
-
-        <LinearLayout android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center">
-            <FrameLayout android:layout_width="96dp" android:layout_height="96dp">
-                <TextView android:id="@+id/tvProfileInitial" android:layout_width="match_parent" android:layout_height="match_parent" android:text="" android:textSize="32sp" android:textColor="#292051" android:gravity="center" android:background="@drawable/pc_avatar" android:textStyle="bold" />
-                <ImageView android:id="@+id/editProfilePhoto" android:layout_width="96dp" android:layout_height="96dp" android:scaleType="centerCrop"
-                android:background="@drawable/pc_avatar" android:clipToOutline="true" android:visibility="gone"
-                android:importantForAccessibility="no" />
-                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnProfilePhoto" android:layout_width="36dp" android:layout_height="36dp"
-                 android:background="@drawable/pc_primary" android:backgroundTint="@null" android:text="◎"
-                 android:textAllCaps="false" android:textColor="#FFFFFF" android:layout_gravity="bottom|end" android:minWidth="0dp" android:minHeight="0dp" android:padding="0dp" android:contentDescription="Choose profile photo" />
+        <!-- Avatar + butang kamera -->
+        <FrameLayout
+            android:layout_width="112dp"
+            android:layout_height="112dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp">
+            <FrameLayout
+                android:layout_width="108dp"
+                android:layout_height="108dp"
+                android:background="@drawable/bg_profile_avatar"
+                android:elevation="6dp">
+                <TextView
+                    android:id="@+id/tvProfileInitial"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:textColor="#8A3B12"
+                    android:textSize="42sp"
+                    android:textStyle="bold" />
+                <ImageView
+                    android:id="@+id/editProfilePhoto"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_profile_avatar"
+                    android:clipToOutline="true"
+                    android:importantForAccessibility="no"
+                    android:padding="5dp"
+                    android:scaleType="centerCrop"
+                    android:visibility="gone" />
             </FrameLayout>
-        </LinearLayout>
+            <ImageView
+                android:id="@+id/btnProfilePhoto"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_gravity="bottom|end"
+                android:background="@drawable/bg_profile_camera"
+                android:clickable="true"
+                android:contentDescription="Change photo"
+                android:elevation="8dp"
+                android:focusable="true"
+                android:padding="12dp"
+                android:src="@drawable/ic_camera"
+                app:tint="#FFFFFF" />
+        </FrameLayout>
 
-        <TextView android:layout_width="wrap_content"
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
             android:text="Full name"
-            android:textSize="13sp"
-            android:textColor="#292051"
-            android:textStyle="bold"
-            android:layout_marginTop="12dp"
-            android:layout_marginBottom="5dp" />
-
-        <EditText android:id="@+id/etName"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:background="@drawable/pc_input"
-            android:paddingHorizontal="14dp"
-            android:hint="Full name"
-            android:textColor="#292051"
-            android:textColorHint="#776C90"
+            android:textColor="#2E2560"
             android:textSize="14sp"
-            android:inputType="textPersonName"
-            android:maxLines="1" />
-
-        <TextView android:layout_width="wrap_content"
+            android:textStyle="bold" />
+        <EditText
+            android:id="@+id/etName"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_rv_input"
+            android:hint="Your name"
+            android:inputType="textPersonName|textCapWords"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:textColor="#1F1B2E"
+            android:textColorHint="#8A84A0"
+            android:textSize="15sp" />
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
             android:text="Email"
-            android:textSize="13sp"
-            android:textColor="#292051"
-            android:textStyle="bold"
-            android:layout_marginTop="12dp"
-            android:layout_marginBottom="5dp" />
-
-        <EditText android:id="@+id/tvProfileEmail" android:layout_width="match_parent" android:layout_height="50dp"
-            android:background="@drawable/pc_input" android:inputType="textEmailAddress"
-            android:paddingHorizontal="14dp" android:textColor="#292051" android:textSize="14sp" />
-
-        <TextView android:layout_width="wrap_content"
+            android:textColor="#2E2560"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+        <EditText
+            android:id="@+id/tvProfileEmail"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_rv_input"
+            android:hint="you@email.com"
+            android:inputType="textEmailAddress"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:textColor="#1F1B2E"
+            android:textColorHint="#8A84A0"
+            android:textSize="15sp" />
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
             android:text="Phone number"
-            android:textSize="13sp"
-            android:textColor="#292051"
-            android:textStyle="bold"
-            android:layout_marginTop="12dp"
-            android:layout_marginBottom="5dp" />
-
-        <EditText android:id="@+id/etPhone"
+            android:textColor="#2E2560"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+        <EditText
+            android:id="@+id/etPhone"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:background="@drawable/pc_input"
-            android:paddingHorizontal="14dp"
+            android:layout_height="52dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_rv_input"
             android:hint="012-345 6789"
-            android:textColor="#292051"
-            android:textColorHint="#776C90"
-            android:textSize="14sp"
             android:inputType="phone"
-            android:maxLines="1" />
-
-        <TextView android:layout_width="wrap_content"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:textColor="#1F1B2E"
+            android:textColorHint="#8A84A0"
+            android:textSize="15sp" />
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
             android:text="Address (for pet pickup)"
-            android:textSize="13sp"
-            android:textColor="#292051"
-            android:textStyle="bold"
-            android:layout_marginTop="12dp"
-            android:layout_marginBottom="5dp" />
-
-        <EditText android:id="@+id/etAddress"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:background="@drawable/pc_input"
-            android:paddingHorizontal="14dp"
-            android:hint="Optional"
-            android:textColor="#292051"
-            android:textColorHint="#776C90"
+            android:textColor="#2E2560"
             android:textSize="14sp"
-            android:inputType="textPostalAddress"
-            android:maxLines="1" />
-
-        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnSaveProfile"
+            android:textStyle="bold" />
+        <EditText
+            android:id="@+id/etAddress"
             android:layout_width="match_parent"
             android:layout_height="52dp"
-            android:layout_marginTop="14dp"
-            android:paddingHorizontal="14dp"
-            android:minWidth="0dp"
-            android:minHeight="0dp"
-            android:background="@drawable/pc_primary"
-            android:backgroundTint="@null"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_rv_input"
+            android:hint="Optional"
+            android:inputType="textPostalAddress|textCapWords"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:textColor="#1F1B2E"
+            android:textColorHint="#8A84A0"
+            android:textSize="15sp" />
+        <TextView
+            android:id="@+id/btnSaveProfile"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:layout_marginTop="22dp"
+            android:background="@drawable/bg_form_save"
+            android:clickable="true"
+            android:elevation="4dp"
+            android:focusable="true"
+            android:gravity="center"
             android:text="Save Changes"
-            android:textAllCaps="false"
-            android:textStyle="bold"
             android:textColor="#FFFFFF"
-            android:textSize="14sp" />
-
-        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnChangePassword"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/btnChangePassword"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginTop="14dp"
-            android:paddingHorizontal="14dp"
-            android:minWidth="0dp"
-            android:minHeight="0dp"
-            android:background="@drawable/pc_input"
-            android:backgroundTint="@null"
+            android:layout_height="48dp"
+            android:layout_marginTop="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
             android:text="Change password"
-            android:textAllCaps="false"
-            android:textStyle="bold"
-            android:textColor="#644DA1"
-            android:textSize="14sp" />
-
-
+            android:textColor="#5B47A8"
+            android:textSize="14sp"
+            android:textStyle="bold" />
     </LinearLayout>
 </ScrollView>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Anjing kartun (sama macam dalam mockup) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="44dp" android:height="44dp"
+    android:viewportWidth="64" android:viewportHeight="64">
+    <group android:pivotX="17" android:pivotY="32" android:rotation="18">
+        <path android:fillColor="#C98B3C" android:pathData="M10,32a7,14 0 1,0 14,0a7,14 0 1,0 -14,0z" />
+    </group>
+    <group android:pivotX="47" android:pivotY="32" android:rotation="-18">
+        <path android:fillColor="#C98B3C" android:pathData="M40,32a7,14 0 1,0 14,0a7,14 0 1,0 -14,0z" />
+    </group>
+    <path android:fillColor="#EBB36A" android:pathData="M16,33a16,17 0 1,0 32,0a16,17 0 1,0 -32,0z" />
+    <path android:fillColor="#F8E2B8" android:pathData="M22,43a10,8 0 1,0 20,0a10,8 0 1,0 -20,0z" />
+    <path android:fillColor="#2A2540" android:pathData="M23.1,31a2.4,2.4 0 1,0 4.8,0a2.4,2.4 0 1,0 -4.8,0z M36.1,31a2.4,2.4 0 1,0 4.8,0a2.4,2.4 0 1,0 -4.8,0z M28.6,38.5a3.4,2.4 0 1,0 6.8,0a3.4,2.4 0 1,0 -6.8,0z" />
+    <path android:fillColor="#F28CA0" android:pathData="M29,44q3,7 6,0z" />
+</vector>

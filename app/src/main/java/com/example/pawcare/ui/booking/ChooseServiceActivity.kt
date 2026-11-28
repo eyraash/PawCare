@@ -14,6 +14,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import com.example.pawcare.R
 import com.example.pawcare.data.AppDatabase
 import com.example.pawcare.data.Pet
@@ -31,7 +32,10 @@ class ChooseServiceActivity : AppCompatActivity() {
     private var allServices: List<Service> = emptyList()
     private var requestedServiceId = -1
     private var selectedPet: Pet? = null
-    private var selectedService: Service? = null
+    // Multiple choice: simpan ID servis yang dipilih
+    private val selectedIds = mutableSetOf<Int>()
+    private var autoPicked = false          // pilih servis pertama sekali sahaja (macam design)
+    private var shownServices: List<Service> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -92,17 +96,19 @@ class ChooseServiceActivity : AppCompatActivity() {
 
         btnNext.setOnClickListener {
             val pet = selectedPet
-            val service = selectedService
+            val chosen = chosenServices()
             when {
                 pet == null -> Toast.makeText(this, "Please add a pet first", Toast.LENGTH_SHORT).show()
-                service == null -> Toast.makeText(this, "Please choose a service", Toast.LENGTH_SHORT).show()
+                chosen.isEmpty() -> Toast.makeText(this, "Please choose at least one service", Toast.LENGTH_SHORT).show()
                 else -> {
                     val intent = Intent(this, ChooseSlotActivity::class.java)
                     intent.putExtra(EXTRA_PET_ID, pet.petId)
                     intent.putExtra(EXTRA_PET_NAME, pet.name)
-                    intent.putExtra(EXTRA_SERVICE_ID, service.serviceId)
-                    intent.putExtra(EXTRA_SERVICE_NAME, service.name)
-                    intent.putExtra(EXTRA_PRICE, service.price)
+                    intent.putExtra(EXTRA_SERVICE_ID, chosen.first().serviceId)          // servis utama
+                    intent.putExtra(EXTRA_SERVICE_IDS, chosen.map { it.serviceId }.toIntArray())
+                    intent.putExtra(EXTRA_SERVICE_NAME, chosen.joinToString(" + ") { it.name })
+                    intent.putExtra(EXTRA_PRICE, chosen.sumOf { it.price })
+                    intent.putExtra(EXTRA_DURATION, chosen.sumOf { it.durationMin })
                     startActivity(intent)
                 }
             }
@@ -180,19 +186,25 @@ class ChooseServiceActivity : AppCompatActivity() {
             if (i < 0) 99 else i
         }
 
-        if (filtered.none { it.serviceId == selectedService?.serviceId }) {
-            selectedService = filtered.firstOrNull()
-        }
+        shownServices = filtered
+        // Buang pilihan yang tak sesuai untuk pet ini (contoh: servis khas anjing bila pilih kucing)
+        selectedIds.retainAll(filtered.map { it.serviceId }.toSet())
 
         // Kalau Home hantar servis tertentu, pilih servis tu (sekali sahaja)
-        if (requestedServiceId != -1) {
-            filtered.firstOrNull { it.serviceId == requestedServiceId }?.let { selectedService = it }
-            if (filtered.isNotEmpty()) requestedServiceId = -1
+        if (requestedServiceId != -1 && filtered.isNotEmpty()) {
+            if (filtered.any { it.serviceId == requestedServiceId }) selectedIds.add(requestedServiceId)
+            requestedServiceId = -1
+            autoPicked = true
+        }
+        // Kali pertama: pilih servis pertama (macam design)
+        if (!autoPicked && filtered.isNotEmpty()) {
+            selectedIds.add(filtered.first().serviceId)
+            autoPicked = true
         }
 
         llServices.removeAllViews()
         filtered.forEach { s ->
-            val on = s.serviceId == selectedService?.serviceId
+            val on = s.serviceId in selectedIds
             val row = LayoutInflater.from(this).inflate(R.layout.item_service, llServices, false)
 
             row.background = if (on) shape(SELECTED_BG, PURPLE, 2, 20)
@@ -217,23 +229,20 @@ class ChooseServiceActivity : AppCompatActivity() {
             tvPrice.text = "RM${s.price.toInt()}"
             tvPrice.setTextColor(PURPLE_TEXT)
 
-            // Radio: dipilih = cincin ungu tebal 6 dengan tengah putih; tidak = cincin lavender 2
+            // Checkbox: dipilih = kotak ungu dengan tanda ✓ putih; tidak = kotak putih border lavender
             row.findViewById<View>(R.id.vRadio).background = if (on) {
-                val layers = LayerDrawable(
-                    arrayOf(
-                        shape(PURPLE, oval = true),
-                        shape(Color.WHITE, oval = true)
-                    )
-                )
-                val inset = pxOf(6)
+                val tick = ContextCompat.getDrawable(this, R.drawable.ic_check_thick)!!
+                val layers = LayerDrawable(arrayOf(shape(PURPLE, radiusDp = 6), tick))
+                val inset = pxOf(3)
                 layers.setLayerInset(1, inset, inset, inset, inset)
                 layers
             } else {
-                shape(Color.WHITE, RING, 2, oval = true)
+                shape(Color.WHITE, RING, 2, radiusDp = 6)
             }
 
+            // Tekan sekali = pilih, tekan lagi = buang
             row.setOnClickListener {
-                selectedService = s
+                if (!selectedIds.remove(s.serviceId)) selectedIds.add(s.serviceId)
                 renderServices()
             }
             llServices.addView(row)
@@ -244,15 +253,23 @@ class ChooseServiceActivity : AppCompatActivity() {
 
     private fun updateBottom() {
         val pet = selectedPet
-        val service = selectedService
-        if (service == null) {
+        val chosen = chosenServices()
+        tvBottomLabel.maxLines = 1
+        tvBottomLabel.ellipsize = android.text.TextUtils.TruncateAt.END
+        tvBottomLabel.maxWidth = pxOf(200)
+        if (chosen.isEmpty()) {
             tvBottomLabel.text = "Select a service"
             tvBottomPrice.text = ""
         } else {
-            tvBottomLabel.text = "${pet?.name ?: ""} · ${service.name}"
-            tvBottomPrice.text = "RM${service.price.toInt()}"
+            val what = if (chosen.size == 1) chosen.first().name else "${chosen.size} services"
+            tvBottomLabel.text = "${pet?.name ?: ""} · $what"
+            val total = chosen.sumOf { it.price }
+            tvBottomPrice.text = "RM${total.toInt()}"
         }
     }
+
+    /** Servis yang dipilih, ikut urutan paparan. */
+    private fun chosenServices(): List<Service> = shownServices.filter { it.serviceId in selectedIds }
 
     /** Ikon (drawable) dan warna latar kotak ikon ikut servis. */
     private fun iconFor(name: String): Pair<Int, Int> = when {
@@ -269,6 +286,8 @@ class ChooseServiceActivity : AppCompatActivity() {
         const val EXTRA_SERVICE_ID = "service_id"
         const val EXTRA_SERVICE_NAME = "service_name"
         const val EXTRA_PRICE = "price"
+        const val EXTRA_SERVICE_IDS = "service_ids"   // IntArray – semua servis dipilih
+        const val EXTRA_DURATION = "duration_min"     // jumlah minit semua servis
 
         // Urutan servis seperti dalam design
         private val ORDER = listOf("Full Grooming", "Bath & Dry", "Vet Checkup", "Vaccination")

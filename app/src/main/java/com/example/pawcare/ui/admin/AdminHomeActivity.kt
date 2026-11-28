@@ -18,6 +18,7 @@ import com.example.pawcare.data.Booking
 import com.example.pawcare.ui.auth.LoginActivity
 import com.example.pawcare.util.DateUtil
 import com.example.pawcare.util.Session
+import com.example.pawcare.work.Reminders
 import com.example.pawcare.util.Sound
 import com.example.pawcare.util.padForSystemBars
 import com.example.pawcare.util.tint
@@ -33,6 +34,13 @@ class AdminHomeActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_admin_home)
         findViewById<View>(R.id.root).padForSystemBars()
+
+        // Notifikasi admin perlukan kebenaran (Android 13+)
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 1)
+        }
+        // BACKGROUND TASK: jalankan semakan admin sekali sekarang (hasil keluar sebagai notifikasi)
+        Reminders.runCheckNow(this)
 
         val session = Session(this)
         findViewById<TextView>(R.id.tvHello).text = "Hello, ${session.name.ifBlank { "Admin" }}"

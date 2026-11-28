@@ -8,10 +8,12 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.lifecycleScope
 import com.example.pawcare.R
 import com.example.pawcare.data.AppDatabase
 import com.example.pawcare.data.User
+import com.example.pawcare.ui.booking.applyNunito
 import com.example.pawcare.ui.auth.LoginActivity
 import com.example.pawcare.ui.booking.MyBookingsActivity
 import com.example.pawcare.util.Session
@@ -32,6 +34,7 @@ class ProfileActivity : AppCompatActivity() {
         setContentView(R.layout.activity_profile_settings)
         findViewById<View>(R.id.root).padForSystemBars()
         ownerNav(R.id.navProfile)
+        findViewById<View>(R.id.root).applyNunito()   // font Nunito macam mockup
         ownerAction(R.id.btnEditProfileScreen) { startActivity(Intent(this, EditProfileActivity::class.java)) }
         ownerAction(R.id.btnProfilePets) { startActivity(Intent(this, PetsActivity::class.java)) }
         ownerAction(R.id.btnBookingHistory) {
@@ -59,11 +62,18 @@ class ProfileActivity : AppCompatActivity() {
             isChecked = session.darkModeRequested
             setOnCheckedChangeListener { _, checked ->
                 session.darkModeRequested = checked
-                ownerMessage("Preference saved. A dark theme is unavailable in this version.")
+                // Tukar tema terus (skrin akan dilukis semula dalam mod gelap/cerah)
+                AppCompatDelegate.setDefaultNightMode(
+                    if (checked) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
+                )
+                // Buka semula Profile sebagai skrin baru supaya tema baru terus dipakai
+                startActivity(Intent(this@ProfileActivity, ProfileActivity::class.java))
+                finish()
+                overridePendingTransition(0, 0)
             }
         }
         AppDatabase.get(this).petDao().getByOwner(session.userId).observe(this) {
-            findViewById<TextView>(R.id.tvPetCount).text = if (it.size == 1) "1 saved pet" else "${it.size} saved pets"
+            findViewById<TextView>(R.id.tvPetCount).text = if (it.size == 1) " · 1 pet" else " · ${it.size} pets"
         }
     }
 

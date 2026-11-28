@@ -1,118 +1,139 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
+<!-- My Pets – ikut mockup V3 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/root"
-    android:background="#F8F7FC">
-    <ScrollView android:layout_width="match_parent"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FBFAFF"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:fillViewport="true"
-        android:background="#F8F7FC">
-        <LinearLayout android:layout_width="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
-            <LinearLayout android:layout_width="match_parent"
+            android:paddingStart="20dp"
+            android:paddingTop="32dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="20dp">
+
+            <!-- Tajuk + butang Add pet -->
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-                <TextView android:layout_width="0dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="My Pets"
-                    android:textSize="27sp"
-                    android:textColor="#292051"
                     android:layout_weight="1"
+                    android:text="My Pets"
+                    android:textColor="#2E2560"
+                    android:textSize="26sp"
                     android:textStyle="bold" />
-
-                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnAddPet"
+                <LinearLayout
+                    android:id="@+id/btnAddPet"
                     android:layout_width="wrap_content"
-                    android:layout_height="42dp"
-                    android:layout_marginTop="0dp"
-                    android:paddingHorizontal="14dp"
-                    android:minWidth="0dp"
-                    android:minHeight="0dp"
-                    android:background="@drawable/pc_primary"
-                    android:backgroundTint="@null"
-                    android:text="+ Add pet"
-                    android:textAllCaps="false"
-                    android:textStyle="bold"
-                    android:textColor="#FFFFFF"
-                    android:textSize="14sp" />
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_pet_add"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="16dp">
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_plus" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:text="Add pet"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
             </LinearLayout>
 
-            <Space android:layout_width="match_parent"
-                android:layout_height="12dp" />
-
-            <LinearLayout android:layout_width="match_parent"
+            <!-- Penapis: All / Cats / Dogs -->
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-                <androidx.appcompat.widget.AppCompatButton android:id="@+id/filterAll"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal">
+                <TextView
+                    android:id="@+id/filterAll"
                     android:layout_width="wrap_content"
-                    android:layout_height="42dp"
-                    android:layout_marginTop="0dp"
-                    android:paddingHorizontal="14dp"
-                    android:minWidth="0dp"
-                    android:minHeight="0dp"
-                    android:background="@drawable/pc_primary"
-                    android:backgroundTint="@null"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_pet_chip_off"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"
                     android:text="All"
-                    android:textAllCaps="false"
-                    android:textStyle="bold"
-                    android:textColor="#FFFFFF"
+                    android:textColor="#4A4560"
                     android:textSize="14sp"
-                    android:layout_marginEnd="6dp" />
-
-                <androidx.appcompat.widget.AppCompatButton android:id="@+id/filterCats"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/filterCats"
                     android:layout_width="wrap_content"
-                    android:layout_height="42dp"
-                    android:layout_marginTop="0dp"
-                    android:paddingHorizontal="14dp"
-                    android:minWidth="0dp"
-                    android:minHeight="0dp"
-                    android:background="@drawable/pc_input"
-                    android:backgroundTint="@null"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_pet_chip_off"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"
                     android:text="Cats"
-                    android:textAllCaps="false"
-                    android:textStyle="bold"
-                    android:textColor="#292051"
+                    android:textColor="#4A4560"
                     android:textSize="14sp"
-                    android:layout_marginEnd="6dp" />
-
-                <androidx.appcompat.widget.AppCompatButton android:id="@+id/filterDogs"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/filterDogs"
                     android:layout_width="wrap_content"
-                    android:layout_height="42dp"
-                    android:layout_marginTop="0dp"
-                    android:paddingHorizontal="14dp"
-                    android:minWidth="0dp"
-                    android:minHeight="0dp"
-                    android:background="@drawable/pc_input"
-                    android:backgroundTint="@null"
+                    android:layout_height="40dp"
+
+                    android:background="@drawable/bg_pet_chip_off"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"
                     android:text="Dogs"
-                    android:textAllCaps="false"
-                    android:textStyle="bold"
-                    android:textColor="#292051"
-                    android:textSize="14sp" />
+                    android:textColor="#4A4560"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
-            <Space android:layout_width="match_parent"
-                android:layout_height="10dp" />
-
-            <TextView android:layout_width="match_parent"
+            <TextView
+                android:id="@+id/tvEmpty"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="You haven’t added any pets yet."
-                android:textSize="13sp"
-                android:textColor="#695E83"
                 android:gravity="center"
-                android:id="@+id/tvEmpty" />
+                android:paddingTop="40dp"
+                android:text="You haven’t added any pets yet."
+                android:textColor="#5E5873"
+                android:textSize="14sp"
+                android:visibility="gone" />
 
-            <LinearLayout android:layout_width="match_parent"
+            <LinearLayout
+                android:id="@+id/petList"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:id="@+id/petList" />
-
-
+                android:layout_marginTop="16dp"
+                android:orientation="vertical" />
         </LinearLayout>
     </ScrollView>
 

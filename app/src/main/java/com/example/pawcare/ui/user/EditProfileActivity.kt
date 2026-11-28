@@ -14,6 +14,7 @@ import androidx.lifecycle.lifecycleScope
 import com.example.pawcare.R
 import com.example.pawcare.data.AppDatabase
 import com.example.pawcare.data.User
+import com.example.pawcare.ui.booking.applyNunito
 import com.example.pawcare.util.Session
 
 import kotlinx.coroutines.launch
@@ -38,6 +39,7 @@ class EditProfileActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_profile)
         findViewById<View>(R.id.root).padForOwnerForm()
+        findViewById<View>(R.id.root).applyNunito()   // font Nunito macam mockup
         val name = findViewById<EditText>(R.id.etName)
         val email = findViewById<EditText>(R.id.tvProfileEmail)
         val phone = findViewById<EditText>(R.id.etPhone)

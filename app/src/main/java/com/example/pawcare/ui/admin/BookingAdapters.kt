@@ -65,6 +65,8 @@ class BookingAdapter(
         val actions: View = view.findViewById(R.id.rowActions)
         val left: MaterialButton = view.findViewById(R.id.btnLeft)
         val right: MaterialButton = view.findViewById(R.id.btnRight)
+        val noteRow: View = view.findViewById(R.id.rowNote)
+        val note: TextView = view.findViewById(R.id.tvNote)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = Holder(
@@ -75,8 +77,14 @@ class BookingAdapter(
         val b = getItem(position)
         val ctx = h.itemView.context
         h.title.text = "${b.petName} · ${b.serviceName}"
-        h.subtitle.text = "${b.ownerName} · ${DateUtil.pretty(b.date)}, ${DateUtil.timeLabel(b.time)}"
+        // Cara bayar: contoh "Paid · FPX" atau "Unpaid · Counter"
+        val pay = (if (b.paid) "Paid" else "Unpaid") + " · " + b.payMethod
+        h.subtitle.text = "${b.ownerName} · ${DateUtil.pretty(b.date)}, ${DateUtil.timeLabel(b.time)}\n$pay"
         h.status.showStatus(b.status)
+
+        // Nota dari user (contoh: "Luna gets nervous around dryers")
+        h.noteRow.visibility = if (b.note.isBlank()) View.GONE else View.VISIBLE
+        h.note.text = b.note
 
         when (b.status) {
             Booking.PENDING -> {

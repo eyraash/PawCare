@@ -72,6 +72,8 @@ class ChooseSlotActivity : AppCompatActivity() {
         val serviceId = intent.getIntExtra(ChooseServiceActivity.EXTRA_SERVICE_ID, -1)
         val serviceName = intent.getStringExtra(ChooseServiceActivity.EXTRA_SERVICE_NAME) ?: ""
         val price = intent.getDoubleExtra(ChooseServiceActivity.EXTRA_PRICE, 0.0)
+        val serviceIds = intent.getIntArrayExtra(ChooseServiceActivity.EXTRA_SERVICE_IDS) ?: intArrayOf(serviceId)
+        val totalMin = intent.getIntExtra(ChooseServiceActivity.EXTRA_DURATION, 0)
 
         // TEMP untuk test: kalau belum login, guna akaun Aina (id 2). Buang bila dah sambung dengan Login.
         val userId = Session(this).userId.let { if (it == -1) 2 else it }
@@ -113,10 +115,13 @@ class ChooseSlotActivity : AppCompatActivity() {
         tvSummarySub.text = "RM${price.toInt()}"
 
         // Tempoh servis ("90 min · RM50")
-        lifecycleScope.launch {
+        if (totalMin > 0) {
+            tvSummarySub.text = "$totalMin min · RM${price.toInt()}"
+        } else lifecycleScope.launch {
             val s = db.serviceDao().getById(serviceId)
             if (s != null) tvSummarySub.text = "${s.durationMin} min · RM${price.toInt()}"
         }
+        tvSummaryTitle.maxLines = 2
 
         // Gambar pet ikut jenis (kucing / anjing)
         db.petDao().getByOwner(userId).observe(this) { pets ->
@@ -147,6 +152,7 @@ class ChooseSlotActivity : AppCompatActivity() {
             next.putExtra(ChooseServiceActivity.EXTRA_SERVICE_ID, serviceId)
             next.putExtra(ChooseServiceActivity.EXTRA_SERVICE_NAME, serviceName)
             next.putExtra(ChooseServiceActivity.EXTRA_PRICE, price)
+            next.putExtra(ChooseServiceActivity.EXTRA_SERVICE_IDS, serviceIds)
             next.putExtra(EXTRA_DATE, date)
             next.putExtra(EXTRA_TIME, time)
             startActivity(next)
@@ -175,12 +181,14 @@ class ChooseSlotActivity : AppCompatActivity() {
             val tvDow = TextView(this).apply {
                 text = fmtDow.format(d)
                 textSize = 12f
+                gravity = Gravity.CENTER
             }
             val tvNum = TextView(this).apply {
                 text = fmtNum.format(d)
                 textSize = 22f
                 setTypeface(null, Typeface.BOLD)
                 setPadding(0, pxOf(2), 0, 0)
+                gravity = Gravity.CENTER
             }
             val box = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL

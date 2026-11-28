@@ -11,6 +11,10 @@
         <item name="colorControlActivated">@color/purple</item>
         <item name="android:windowBackground">@color/bg</item>
         <item name="android:windowLightStatusBar">true</item>
+        <!-- Bar status & nav ikut warna latar app (bukan ungu) -->
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/white</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
     </style>
 
     <style name="Theme.PawCare" parent="Base.Theme.PawCare" />

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bottom sheet untuk tukar tarikh/masa booking -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="20dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="20dp"
+    android:paddingBottom="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        android:text="Reschedule"
+        android:textColor="#2E2560"
+        android:textSize="22sp" />
+    <TextView
+        android:id="@+id/tvSheetSub"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="#5E5873"
+        android:textSize="13sp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="Pick a date"
+        android:textColor="#2E2560"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:scrollbars="none">
+        <LinearLayout
+            android:id="@+id/llDates"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+    </HorizontalScrollView>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="Pick a time"
+        android:textColor="#2E2560"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+    <LinearLayout
+        android:id="@+id/llTimes"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="vertical" />
+
+    <TextView
+        android:id="@+id/btnSave"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="18dp"
+        android:background="@drawable/bg_mb_btn_big"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:text="Save new time"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center"
+        android:text="Your booking goes back to Pending until the clinic approves the new time."
+        android:textColor="#5E5873"
+        android:textSize="12sp" />
+</LinearLayout>

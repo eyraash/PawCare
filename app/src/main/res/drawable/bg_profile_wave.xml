@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gelombang lavender di atas skrin Profile (dari mockup) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="390dp" android:height="210dp"
+    android:viewportWidth="390" android:viewportHeight="210">
+    <path android:fillColor="#DCD2F2" android:pathData="M0,0h390v140c-60,40 -120,50 -195,30S60,140 0,180z" />
+    <path android:fillColor="#E8E1F7" android:pathData="M240,0h150v100c-40,20 -90,10 -150,-30z" />
+</vector>

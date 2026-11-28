@@ -17,6 +17,7 @@ import com.example.pawcare.R
 import com.example.pawcare.data.AppDatabase
 import com.example.pawcare.data.Pet
 import com.example.pawcare.data.User
+import com.example.pawcare.ui.booking.applyNunito
 import com.example.pawcare.util.Session
 
 import kotlinx.coroutines.launch
@@ -40,6 +41,7 @@ class AddPetActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_add_pet)
         findViewById<View>(R.id.root).padForOwnerForm()
+        findViewById<View>(R.id.root).applyNunito()   // font Nunito macam mockup
 
         val name = findViewById<EditText>(R.id.etPetName)
         val species = findViewById<RadioGroup>(R.id.petSpecies)
@@ -143,9 +145,11 @@ class AddPetActivity : AppCompatActivity() {
 
     private fun updatePhoto(uri: String?) {
         val hasPhoto = showOwnerPhoto(findViewById<ImageView>(R.id.petFormPhoto), uri)
+        // Tiada gambar: bulatan putus-putus + ikon kamera. Ada gambar: butang jadi lutsinar di atas gambar.
         findViewById<TextView>(R.id.btnPetPhoto).apply {
-            text = if (hasPhoto) "" else "◎\nPhoto"
-            setBackgroundResource(if (hasPhoto) android.R.color.transparent else R.drawable.pc_photo_placeholder)
+            text = if (hasPhoto) "" else "Photo"
+            setBackgroundResource(if (hasPhoto) android.R.color.transparent else R.drawable.bg_pet_photo)
+            setCompoundDrawablesWithIntrinsicBounds(0, if (hasPhoto) 0 else R.drawable.ic_camera, 0, 0)
         }
     }
 

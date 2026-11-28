@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Notifications – ikut mockup V3 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F4FD"
+    android:background="#FBFAFF"
     android:orientation="vertical">
 
     <LinearLayout
@@ -11,35 +12,36 @@
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="16dp">
-
-        <TextView
+        android:paddingStart="20dp"
+        android:paddingTop="28dp"
+        android:paddingEnd="16dp">
+        <ImageView
             android:id="@+id/btnBack"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:gravity="center"
-            android:text="‹"
-            android:textColor="#1F1B2E"
-            android:textSize="26sp" />
-
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_rv_back"
+            android:contentDescription="Back"
+            android:padding="12dp"
+            android:src="@drawable/ic_back" />
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_weight="1"
             android:text="Notifications"
-            android:textColor="#1F1B2E"
-            android:textSize="20sp"
+            android:textColor="#2E2560"
+            android:textSize="22sp"
             android:textStyle="bold" />
-
         <TextView
             android:id="@+id/btnMarkRead"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:padding="8dp"
+            android:layout_height="44dp"
+            android:gravity="center"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
             android:text="Mark all read"
-            android:textColor="#6B4FA0"
-            android:textSize="12sp"
+            android:textColor="#5B47A8"
+            android:textSize="13sp"
             android:textStyle="bold" />
     </LinearLayout>
 
@@ -47,19 +49,19 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
-
+            android:paddingStart="20dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="20dp">
             <LinearLayout
                 android:id="@+id/llList"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical" />
-
             <TextView
                 android:id="@+id/tvEmpty"
                 android:layout_width="match_parent"
@@ -67,7 +69,7 @@
                 android:gravity="center"
                 android:paddingTop="48dp"
                 android:text="No notifications yet"
-                android:textColor="#8A859B"
+                android:textColor="#5E5873"
                 android:textSize="14sp"
                 android:visibility="gone" />
         </LinearLayout>

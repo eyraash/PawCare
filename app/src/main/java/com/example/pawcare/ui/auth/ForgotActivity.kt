@@ -8,6 +8,7 @@ import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import com.example.pawcare.R
+import com.example.pawcare.ui.booking.applyNunito
 import com.example.pawcare.ui.user.padForOwnerForm
 
 class ForgotActivity : AppCompatActivity() {
@@ -16,6 +17,7 @@ class ForgotActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_forgot)
         findViewById<View>(R.id.root).padForOwnerForm()
+        findViewById<View>(R.id.root).applyNunito()   // font Nunito macam mockup
 
         val email = findViewById<EditText>(R.id.etRecoveryEmail)
         val status = findViewById<TextView>(R.id.tvRecoveryInfo)

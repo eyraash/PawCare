@@ -113,5 +113,53 @@ data class BookingDetail(
     val price: Double,
     val petName: String,
     val ownerName: String,
-    val serviceName: String
+    val serviceName: String,
+    val note: String,         // nota dari user (boleh kosong)
+    val payMethod: String,    // Counter / FPX / Card
+    val paid: Boolean
 )
+
+/** Hasil JOIN untuk kad My Bookings – ada jenis & baka haiwan (bukan jadual). */
+data class BookingCard(
+    val bookingId: Int,
+    val petId: Int,
+    val serviceId: Int,
+    val date: String,
+    val time: String,
+    val status: String,
+    val price: Double,
+    val petName: String,
+    val petType: String,
+    val petBreed: String,
+    val serviceName: String,
+    val payMethod: String,
+    val paid: Boolean
+)
+
+/**
+ * Jadual BookingService – satu booking boleh ada BANYAK servis.
+ * (Booking.serviceId masih simpan servis pertama supaya kod lama tak rosak.)
+ */
+@Entity(primaryKeys = ["bookingId", "serviceId"], indices = [Index("serviceId")])
+data class BookingService(
+    val bookingId: Int,
+    val serviceId: Int
+)
+
+/**
+ * Jadual BookingPayment – cara bayar untuk setiap booking.
+ * method: "Counter" (bayar di kaunter), "FPX" atau "Card" (bayaran DEMO dalam app).
+ * Booking tanpa rekod di sini dianggap "Counter" & belum bayar.
+ */
+@Entity
+data class BookingPayment(
+    @PrimaryKey val bookingId: Int,
+    val method: String,
+    val paid: Boolean
+) {
+    companion object {
+        const val COUNTER = "Counter"
+        const val FPX = "FPX"
+        const val CARD = "Card"
+    }
+}

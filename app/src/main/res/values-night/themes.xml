@@ -10,6 +10,12 @@
         <item name="colorSurface">@color/white</item>
         <item name="colorControlActivated">@color/purple</item>
         <item name="android:windowBackground">@color/bg</item>
-        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <!-- Bar status & nav gelap dalam dark mode -->
+        <item name="android:statusBarColor">#1C1B1F</item>
+        <item name="android:navigationBarColor">#1C1B1F</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>
+        <!-- Dark mode: Android gelapkan warna cerah secara automatik (Android 10+) -->
+        <item name="android:forceDarkAllowed" tools:targetApi="q">true</item>
     </style>
 </resources>
