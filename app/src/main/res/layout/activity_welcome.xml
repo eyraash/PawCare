@@ -1,92 +1,208 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Welcome / Splash – ikut mockup Welcome.dc.html (390 x 844) -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/welcomeRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#EFE9FB">
+    android:background="#EEE8FA"
+    android:clipChildren="false">
 
-    <LinearLayout
+    <!-- Bulatan hiasan (atas kiri & kanan tengah) -->
+    <View
+        android:layout_width="360dp"
+        android:layout_height="320dp"
+        android:layout_gravity="top|start"
+        android:translationX="-140dp"
+        android:translationY="-120dp"
+        android:background="@drawable/bg_welcome_blob1" />
+
+    <View
+        android:layout_width="300dp"
+        android:layout_height="300dp"
+        android:layout_gravity="top|end"
+        android:translationX="150dp"
+        android:translationY="300dp"
+        android:background="@drawable/bg_welcome_blob2" />
+
+    <!-- Bubble terapung (di belakang kandungan) -->
+    <FrameLayout
+        android:id="@+id/bubbleLayer"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:clipChildren="true" />
+
+    <!-- Kandungan -->
+    <LinearLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:paddingTop="86dp">
 
-        <ImageView
-            android:layout_width="110dp"
-            android:layout_height="110dp"
-            android:layout_marginTop="80dp"
-            android:src="@drawable/ic_pawcare_logo" />
+        <!-- Logo dalam kotak putih bucu bulat -->
+        <FrameLayout
+            android:id="@+id/logoBox"
+            android:layout_width="130dp"
+            android:layout_height="130dp"
+            android:background="@drawable/bg_welcome_logo"
+            android:elevation="14dp">
+
+            <ImageView
+                android:layout_width="98dp"
+                android:layout_height="85dp"
+                android:layout_gravity="center"
+                android:contentDescription="PawCare logo"
+                android:src="@drawable/ic_pawcare_house" />
+        </FrameLayout>
 
         <TextView
+            android:id="@+id/tvTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="22dp"
+            android:fontFamily="@font/nunito_black"
+            android:includeFontPadding="false"
+            android:letterSpacing="-0.02"
             android:text="PawCare"
-            android:textColor="#3B2F7A"
-            android:textSize="40sp"
-            android:textStyle="bold" />
+            android:textColor="#3B2F73"
+            android:textSize="46sp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/nunito_semibold"
             android:text="Book • Care • Love"
-            android:textColor="#5B5078"
-            android:textSize="15sp"
+            android:textColor="#5E5873"
+            android:textSize="17sp"
             android:textStyle="bold" />
 
-        <ImageView
-            android:layout_width="260dp"
-            android:layout_height="160dp"
-            android:layout_marginTop="40dp"
-            android:src="@drawable/img_sleeping_pets" />
+        <!-- Anjing & kucing + huruf Zz (kotak 300 x 200) -->
+        <FrameLayout
+            android:id="@+id/petsBox"
+            android:layout_width="300dp"
+            android:layout_height="200dp"
+            android:layout_marginTop="34dp"
+            android:clipChildren="false">
+
+            <ImageView
+                android:id="@+id/ivPets"
+                android:layout_width="300dp"
+                android:layout_height="200dp"
+                android:contentDescription="A puppy and a kitten napping on a cloud"
+                android:scaleType="fitCenter"
+                android:src="@drawable/pets_sleeping" />
+
+            <TextView
+                android:id="@+id/zz1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="66dp"
+                android:layout_marginTop="18dp"
+                android:fontFamily="@font/nunito_black"
+                android:includeFontPadding="false"
+                android:text="z"
+                android:textColor="#8B76D6"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/zz2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="80dp"
+                android:layout_marginTop="6dp"
+                android:fontFamily="@font/nunito_black"
+                android:includeFontPadding="false"
+                android:text="Z"
+                android:textColor="#8B76D6"
+                android:textSize="24sp" />
+
+            <TextView
+                android:id="@+id/zz3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="206dp"
+                android:layout_marginTop="44dp"
+                android:fontFamily="@font/nunito_black"
+                android:includeFontPadding="false"
+                android:text="z"
+                android:textColor="#8B76D6"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/zz4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="220dp"
+                android:layout_marginTop="30dp"
+                android:fontFamily="@font/nunito_black"
+                android:includeFontPadding="false"
+                android:text="Z"
+                android:textColor="#8B76D6"
+                android:textSize="22sp" />
+        </FrameLayout>
 
         <TextView
             android:id="@+id/tvCaption"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="shhh... the cat &amp; dog are sleeping"
-            android:textColor="#5B5078"
-            android:textSize="13sp"
-            android:textStyle="bold" />
+            android:layout_marginTop="18dp"
+            android:fontFamily="@font/nunito_black"
+            android:text="shhh… the cat &amp; dog are sleeping"
+            android:textColor="#5E5873"
+            android:textSize="14sp" />
 
-        <View
+        <!-- tolak butang ke bawah (margin-top: auto) -->
+        <Space
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1" />
 
+        <!-- Butang Get Started + gelang -->
         <FrameLayout
             android:id="@+id/btnBox"
-            android:layout_width="match_parent"
-            android:layout_height="68dp"
-            android:layout_marginBottom="16dp">
+            android:layout_width="310dp"
+            android:layout_height="58dp"
+            android:layout_marginBottom="52dp"
+            android:clipChildren="false">
 
             <View
                 android:id="@+id/halo"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="@drawable/bg_halo" />
+                android:background="@drawable/bg_welcome_ring" />
 
-            <Button
+            <LinearLayout
                 android:id="@+id/btnGetStarted"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_gravity="center"
-                android:layout_marginStart="6dp"
-                android:layout_marginEnd="6dp"
-                android:background="@drawable/bg_button"
-                android:stateListAnimator="@null"
-                android:text="Get Started  →"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_welcome_cta"
+                android:clickable="true"
+                android:contentDescription="Get Started"
+                android:elevation="10dp"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/nunito_black"
+                    android:text="Get Started"
+                    android:textColor="#FFFFFF"
+                    android:textSize="17sp" />
+
+                <ImageView
+                    android:id="@+id/ivArrow"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginStart="10dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_arrow_right" />
+            </LinearLayout>
         </FrameLayout>
     </LinearLayout>
-
-    <FrameLayout
-        android:id="@+id/bubbleLayer"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent" />
 </FrameLayout>

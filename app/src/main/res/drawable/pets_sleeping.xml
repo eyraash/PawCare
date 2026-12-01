@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Anjing & kucing sedang tidur (dari mockup PawCare) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="300dp" android:height="203dp"
+    android:viewportWidth="340" android:viewportHeight="230">
+    <group android:translateY="-30">
+        <path android:fillColor="#FFFFFF" android:pathData="M10,205a160,42 0 1,0 320,0a160,42 0 1,0 -320,0z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M22,190a48,48 0 1,0 96,0a48,48 0 1,0 -96,0z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M226,192a44,44 0 1,0 88,0a44,44 0 1,0 -88,0z" />
+        <path android:fillColor="#F2C17A" android:pathData="M42,165a78,42 0 1,0 156,0a78,42 0 1,0 -156,0z" />
+        <group android:rotation="25" android:pivotX="62" android:pivotY="118">
+            <path android:fillColor="#D9984A" android:pathData="M46,118a16,30 0 1,0 32,0a16,30 0 1,0 -32,0z" />
+        </group>
+        <path android:fillColor="#F2C17A" android:pathData="M50,128a46,40 0 1,0 92,0a46,40 0 1,0 -92,0z" />
+        <path android:fillColor="#FBE3B8" android:pathData="M62,146a26,18 0 1,0 52,0a26,18 0 1,0 -52,0z" />
+        <path android:fillColor="#3B2F4F" android:pathData="M71,138a5,3.5 0 1,0 10,0a5,3.5 0 1,0 -10,0z" />
+        <path android:fillColor="#00000000" android:strokeColor="#3B2F4F" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M92,120q6,4 12,0M68,122q6,4 12,0" />
+        <group android:rotation="-20" android:pivotX="122" android:pivotY="96">
+            <path android:fillColor="#D9984A" android:pathData="M108,96a14,24 0 1,0 28,0a14,24 0 1,0 -28,0z" />
+        </group>
+        <path android:fillColor="#B9BDC8" android:pathData="M174,172a62,36 0 1,0 124,0a62,36 0 1,0 -124,0z" />
+        <path android:fillColor="#C8CCD6" android:pathData="M176,150a40,34 0 1,0 80,0a40,34 0 1,0 -80,0z" />
+        <path android:fillColor="#C8CCD6" android:pathData="M184,130l2,-34 24,22zM248,130l-2,-34 -24,22z" />
+        <path android:fillColor="#F5C2CF" android:pathData="M190,122l2,-18 12,12zM242,122l-2,-18 -12,12z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M196,162a20,14 0 1,0 40,0a20,14 0 1,0 -40,0z" />
+        <path android:fillColor="#00000000" android:strokeColor="#3B2F4F" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M200,146q6,4 12,0M220,146q6,4 12,0" />
+        <path android:fillColor="#E88AA0" android:pathData="M213,156h6l-3,3z" />
+    </group>
+</vector>

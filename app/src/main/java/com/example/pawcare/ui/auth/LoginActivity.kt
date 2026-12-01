@@ -21,6 +21,7 @@ import com.example.pawcare.R
 import com.example.pawcare.data.AppDatabase
 import com.example.pawcare.data.User
 import com.example.pawcare.ui.admin.AdminHomeActivity
+import com.example.pawcare.util.LightScreens
 import com.example.pawcare.util.Session
 import com.example.pawcare.work.Reminders
 import com.example.pawcare.util.Sound
@@ -67,6 +68,7 @@ class LoginActivity : AppCompatActivity() {
         // Skrin ini sentiasa tema cerah (tak ikut dark mode sistem / user)
         delegate.localNightMode = AppCompatDelegate.MODE_NIGHT_NO
         super.onCreate(savedInstanceState)
+        LightScreens.install(application)   // Login, Sign Up, Forgot & admin kekal cerah
         // BACKGROUND TASK: semakan harian admin (WorkManager, berulang setiap hari)
         Reminders.scheduleDailyCheck(this)
         session = Session(this)
@@ -79,6 +81,7 @@ class LoginActivity : AppCompatActivity() {
 
         enableEdgeToEdge()
         setContentView(R.layout.activity_login)
+        LightScreens.applyLightWindow(this)
         findViewById<View>(R.id.root).padForSystemBars()
 
         tabOwner = findViewById(R.id.tabOwner)
