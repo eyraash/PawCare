@@ -64,6 +64,8 @@ class LoginActivity : AppCompatActivity() {
             if (Session(this).darkModeRequested) AppCompatDelegate.MODE_NIGHT_YES
             else AppCompatDelegate.MODE_NIGHT_NO
         )
+        // Skrin ini sentiasa tema cerah (tak ikut dark mode sistem / user)
+        delegate.localNightMode = AppCompatDelegate.MODE_NIGHT_NO
         super.onCreate(savedInstanceState)
         // BACKGROUND TASK: semakan harian admin (WorkManager, berulang setiap hari)
         Reminders.scheduleDailyCheck(this)

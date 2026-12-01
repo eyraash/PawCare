@@ -7,12 +7,15 @@ import android.widget.EditText
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import com.example.pawcare.R
 import com.example.pawcare.ui.booking.applyNunito
 import com.example.pawcare.ui.user.padForOwnerForm
 
 class ForgotActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Skrin ini sentiasa tema cerah (tak ikut dark mode sistem / user)
+        delegate.localNightMode = AppCompatDelegate.MODE_NIGHT_NO
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_forgot)
@@ -32,4 +35,3 @@ class ForgotActivity : AppCompatActivity() {
         }
     }
 }
-

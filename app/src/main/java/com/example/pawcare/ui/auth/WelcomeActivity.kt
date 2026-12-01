@@ -13,6 +13,7 @@ import android.view.animation.LinearInterpolator
 import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import com.example.pawcare.R
 import kotlin.random.Random
 
@@ -22,6 +23,8 @@ class WelcomeActivity : AppCompatActivity() {
     private lateinit var tvCaption: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Skrin ini sentiasa tema cerah (tak ikut dark mode sistem / user)
+        delegate.localNightMode = AppCompatDelegate.MODE_NIGHT_NO
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_welcome)
 
